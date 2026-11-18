@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Skills Passport | Canterbury College</title>
+<style>
+:root{
+  --navy:#003661;
+  --ink:#00223f;
+  --red:#c41230;
+  --grey4:#bcbdc0;
+  --grey1:#e6e7e8;
+  --paper:#f4f5f6;
+  --white:#ffffff;
+  --text:#1c2126;
+  --muted:#5d6771;
+  --font: "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --display: "Segoe UI Variable Display","Segoe UI Semibold","Segoe UI",system-ui,sans-serif;
+  --r:10px;
+  --shadow:0 1px 2px rgba(0,34,63,.08), 0 8px 24px rgba(0,34,63,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font);
+  color:var(--text);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  font-size:15px;
+  line-height:1.5;
+}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:4px}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+
+/* ---------- rail ---------- */
+.rail{
+  background:var(--navy);
+  color:#fff;
+  padding:22px 0 28px;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.brand{
+  background:var(--white);border-radius:8px;margin:0 16px 16px;padding:16px 14px 14px;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.brand #officialLogo{max-width:100%;max-height:96px;display:none}
+.brand #drawnLogo{display:flex;flex-direction:column;align-items:center;gap:7px}
+.brand .crest{width:74px;height:auto;display:block}
+.brand .wordmark{
+  font-family:var(--display);color:var(--navy);font-size:11px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;line-height:1;
+}
+.product{
+  font-family:var(--display);color:#fff;font-size:17px;font-weight:700;letter-spacing:-.015em;
+  line-height:1.2;padding:0 20px 4px;
+}
+.rail-label{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#7ea6c8;
+  padding:0 20px;margin:18px 0 8px;font-weight:700;
+}
+.rail nav{display:flex;flex-direction:column}
+.rail nav button{
+  background:none;border:0;color:#d4e2ee;text-align:left;
+  padding:9px 20px;display:flex;align-items:center;gap:10px;
+  border-left:3px solid transparent;line-height:1.3;
+}
+.rail nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+.rail nav button[aria-current="true"]{background:rgba(255,255,255,.11);color:#fff;border-left-color:var(--red);font-weight:600}
+.rail nav .count{margin-left:auto;font-size:11.5px;color:#8fb3d1;font-variant-numeric:tabular-nums}
+.rail nav button[aria-current="true"] .count{color:#fff}
+.motto{
+  margin:26px 20px 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);
+  font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#7ea6c8;line-height:1.7;
+}
+.motto b{display:block;color:#fff;font-size:11.5px;letter-spacing:.1em}
+
+/* ---------- main ---------- */
+.main{padding:0 0 60px;min-width:0}
+.topbar{
+  background:var(--white);border-bottom:1px solid var(--grey1);
+  padding:16px 34px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  position:sticky;top:0;z-index:20;
+}
+.who{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:.02em;flex:none;
+}
+.who .n{font-weight:650;font-family:var(--display)}
+.who .r{font-size:12.5px;color:var(--muted)}
+.viewtoggle{margin-left:auto;display:flex;background:var(--grey1);border-radius:999px;padding:3px}
+.viewtoggle button{
+  border:0;background:none;padding:6px 15px;border-radius:999px;font-size:13px;color:var(--muted);font-weight:600;
+}
+.viewtoggle button[aria-pressed="true"]{background:var(--white);color:var(--navy);box-shadow:0 1px 3px rgba(0,34,63,.16)}
+.duebadge{
+  display:flex;align-items:center;gap:8px;background:#fdf0f2;border:1px solid #f3c9d1;
+  color:#8e0d22;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;
+}
+.duebadge .dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
+
+.wrap{padding:26px 34px 0;max-width:1180px}
+
+/* ---------- hero ---------- */
+.hero{
+  background:var(--white);border:1px solid var(--grey1);border-radius:var(--r);
+  box-shadow:var(--shadow);display:grid;grid-template-columns:200px 1fr;overflow:hidden;
+}
+.shieldbox{
+  background:linear-gradient(160deg,#012c50,#003661 55%,#01406f);
+  padding:24px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+}
+.shieldbox svg{width:104px;height:auto;display:block}
+.shieldbox .pct{font-family:var(--display);color:#fff;font-size:26px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.shieldbox .cap{color:#9dc0dd;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;font-weight:600}
+.herobody{padding:22px 26px}
+.herobody h2{
+  font-family:var(--display);font-size:20px;margin:0 0 4px;letter-spacing:-.02em;font-weight:700;
+}
+.herobody p{margin:0 0 18px;color:var(--muted);font-size:13.5px;max-width:56ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{border-left:3px solid var(--grey1);padding-left:12px}
+.stat.on{border-left-color:var(--navy)}
+.stat.due{border-left-color:var(--red)}
+.stat b{display:block;font-family:var(--display);font-size:23px;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{font-size:11.5px;color:var(--muted);display:block;margin-top:2px;line-height:1.35}
+
+/* ---------- sections ---------- */
+.sec{margin-top:30px}
+.sechead{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.sechead h3{font-family:var(--display);font-size:16.5px;margin:0;letter-spacing:-.01em;font-weight:700}
+.window{
+  font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;
+  color:var(--navy);background:var(--grey1);padding:3px 9px;border-radius:4px;
+}
+.window.now{background:#fdf0f2;color:#8e0d22}
+.sechead .prog{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.secline{height:3px;background:var(--grey1);border-radius:2px;overflow:hidden;margin-bottom:16px}
+.secline i{display:block;height:100%;background:var(--navy);border-radius:2px;transition:width .5s cubic-bezier(.2,.7,.3,1)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
+.card{
+  background:var(--white);border:1px solid var(--grey1);border-radius:var(--r);
+  padding:16px 16px 14px;text-align:left;display:flex;flex-direction:column;gap:9px;
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  position:relative;overflow:hidden;
+}
+a.card{color:inherit;text-decoration:none}
+.card:not(.locked):hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--grey4)}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent}
+.card.verified::before{background:var(--navy)}
+.card.progress::before{background:var(--red)}
+.card.locked{background:#fafbfb;border-style:dashed;cursor:not-allowed}
+.card.locked .ctitle,.card.locked .meta{opacity:.6}
+.cardtop{display:flex;align-items:flex-start;gap:11px}
+.ico{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--grey1)}
+.ico svg{width:19px;height:19px}
+.ctitle{font-family:var(--display);font-weight:650;font-size:14.5px;line-height:1.3;letter-spacing:-.01em}
+.blurb{font-size:12.5px;color:var(--muted);line-height:1.45;flex:1}
+.meta{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.meta .sep{width:3px;height:3px;border-radius:50%;background:var(--grey4)}
+.pill{
+  font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 8px;border-radius:4px;background:var(--grey1);color:var(--muted);white-space:nowrap;
+}
+.pill.verified{background:var(--navy);color:#fff}
+.pill.progress{background:#fdf0f2;color:#8e0d22}
+.pill.draft{background:transparent;color:var(--grey4);border:1px dashed var(--grey4)}
+.cardfoot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--grey1);padding-top:10px;margin-top:2px}
+.go{color:var(--navy);font-weight:650;font-size:13px;display:flex;align-items:center;gap:5px}
+.card.locked .go{color:var(--grey4)}
+.score{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---------- modal ---------- */
+.scrim{
+  position:fixed;inset:0;background:rgba(0,20,38,.55);backdrop-filter:blur(2px);
+  display:none;place-items:center;padding:24px;z-index:60;
+}
+.scrim.open{display:grid}
+.modal{
+  background:var(--white);border-radius:12px;width:min(720px,100%);max-height:88vh;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,20,38,.35);
+}
+.mhead{background:var(--navy);color:#fff;padding:18px 24px;display:flex;gap:14px;align-items:flex-start}
+.mhead .ico{background:rgba(255,255,255,.14)}
+.mhead .ico svg{stroke:#fff}
+.mhead h4{font-family:var(--display);margin:0;font-size:17px;letter-spacing:-.01em;font-weight:700}
+.mhead p{margin:3px 0 0;font-size:12px;color:#a8c8e2;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.mclose{margin-left:auto;background:none;border:0;color:#a8c8e2;font-size:22px;line-height:1;padding:2px 4px}
+.mclose:hover{color:#fff}
+.tabs{display:flex;border-bottom:1px solid var(--grey1);padding:0 24px;gap:2px;background:var(--white)}
+.tabs button{
+  border:0;background:none;padding:13px 14px;font-size:13.5px;font-weight:600;color:var(--muted);
+  border-bottom:3px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:7px;
+}
+.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--red)}
+.tabs .num{
+  width:18px;height:18px;border-radius:50%;background:var(--grey1);color:var(--muted);
+  font-size:10.5px;display:grid;place-items:center;font-weight:700;
+}
+.tabs button[aria-selected="true"] .num{background:var(--navy);color:#fff}
+.mbody{padding:22px 24px 26px;overflow-y:auto}
+.player{
+  aspect-ratio:16/9;background:#01253f;border-radius:8px;display:grid;place-items:center;gap:10px;
+  color:#9dc0dd;margin-bottom:16px;position:relative;overflow:hidden;
+}
+.player .play{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center}
+.player .play svg{width:20px;height:20px;margin-left:3px}
+.player .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.mbody h5{font-family:var(--display);font-size:14px;margin:18px 0 7px;letter-spacing:-.01em}
+.mbody h5:first-child{margin-top:0}
+.mbody p{margin:0 0 10px;font-size:14px;color:#39424b}
+.mbody ul{margin:0 0 10px;padding-left:19px;font-size:14px;color:#39424b}
+.mbody li{margin-bottom:6px}
+.callout{
+  border-left:3px solid var(--red);background:#fdf0f2;padding:12px 14px;border-radius:0 6px 6px 0;
+  font-size:13.5px;color:#5c1b28;margin:14px 0;
+}
+.callout b{display:block;margin-bottom:3px;color:#8e0d22}
+
+/* quiz */
+.qmeta{display:flex;gap:14px;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:16px;flex-wrap:wrap}
+.qmeta b{color:var(--text)}
+.q{border:1px solid var(--grey1);border-radius:8px;padding:15px 16px;margin-bottom:12px}
+.q .qtext{font-weight:650;font-size:14px;margin-bottom:11px;display:flex;gap:9px}
+.q .qtext i{color:var(--grey4);font-style:normal;font-variant-numeric:tabular-nums;font-weight:700}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:13.5px}
+.opt:hover{background:var(--paper)}
+.opt input{margin:3px 0 0;accent-color:var(--navy);flex:none}
+.q.marked .opt{cursor:default}
+.q.marked .opt.correct{background:#eef5ee;box-shadow:inset 0 0 0 1px #bcd6bc}
+.q.marked .opt.chosen-wrong{background:#fdf0f2;box-shadow:inset 0 0 0 1px #f3c9d1}
+.tick{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tick.ok{color:#2f6b34}
+.tick.no{color:#8e0d22}
+.qfoot{display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap}
+.btn{
+  background:var(--navy);color:#fff;border:0;padding:11px 20px;border-radius:6px;font-weight:650;font-size:14px;
+}
+.btn:hover{background:var(--ink)}
+.btn:disabled{background:var(--grey4);cursor:not-allowed}
+.btn.ghost{background:none;color:var(--navy);box-shadow:inset 0 0 0 1px var(--grey4)}
+.btn.ghost:hover{background:var(--grey1)}
+.result{padding:14px 16px;border-radius:8px;font-size:14px;display:none;margin-bottom:14px}
+.result.show{display:block}
+.result.pass{background:#eef5ee;border:1px solid #bcd6bc;color:#22532a}
+.result.fail{background:#fdf0f2;border:1px solid #f3c9d1;color:#7a0f22}
+.result b{display:block;font-family:var(--display);font-size:15px;margin-bottom:3px}
+
+/* ---------- name prompt ---------- */
+.linkbtn{background:none;border:0;padding:0;color:var(--navy);text-decoration:underline;font-size:12px;cursor:pointer}
+.namebox{position:fixed;inset:0;background:rgba(0,34,63,.55);display:none;place-items:center;z-index:60;padding:20px}
+.namebox.open{display:grid}
+.namebox .card2{background:#fff;border-radius:12px;max-width:430px;width:100%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.namebox .hd{background:var(--navy);color:#fff;padding:18px 22px}
+.namebox .hd h4{margin:0;font-family:var(--display);font-size:18px}
+.namebox .hd p{margin:4px 0 0;color:#a8c8e2;font-size:13px}
+.namebox .bd{padding:18px 22px;display:grid;gap:12px}
+.namebox label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.namebox input,.namebox select{font:inherit;padding:8px 10px;border:1px solid var(--grey4);border-radius:6px}
+.namebox .note{font-size:12px;color:var(--muted);margin:0}
+.namebox .row{display:flex;gap:10px;justify-content:flex-end}
+
+/* ---------- essentials shield + stamps ---------- */
+.shieldbox .pct small{font-size:15px;font-weight:600;opacity:.75;margin:0 3px}
+.seg{transition:fill-opacity .5s ease}
+.stampwrap{margin-top:18px;padding-top:14px;border-top:1px solid var(--grey1)}
+.stampwrap h6{margin:0 0 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;display:flex;gap:8px;align-items:baseline}
+.stampwrap h6 span{letter-spacing:0;text-transform:none;font-weight:500}
+.stamps{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.stamp{width:70px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;font-size:10.5px;line-height:1.25;color:var(--text);font-weight:600}
+.stamp .disc{width:48px;height:48px;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #c9d6e2;transform:rotate(-8deg)}
+.stamp:nth-child(even) .disc{transform:rotate(6deg)}
+.stamp .disc svg{width:21px;height:21px}
+.stamp.big .disc{border-color:var(--red);box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #f3c9d1}
+.stamp.big .disc svg{stroke:var(--red)}
+.stamp.new .disc{animation:stampin .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stampin{0%{transform:scale(1.8) rotate(-20deg);opacity:0}100%{opacity:1}}
+.stamps .empty{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:10px}
+.stamps .empty i{width:48px;height:48px;border-radius:50%;border:2px dashed var(--grey4);flex:none}
+
+/* ---------- elevate explorer ---------- */
+.window.opt{background:#eef3f8;color:var(--navy)}
+.pill.self{background:var(--navy);color:#fff}
+.modal.solo .tabs{display:none}
+.steps{counter-reset:st;list-style:none;padding:0 !important;margin:0 0 14px !important}
+.steps li{counter-increment:st;position:relative;padding:2px 0 2px 34px !important;margin-bottom:10px !important}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:23px;height:23px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.ckl{border:1px solid var(--grey1);border-radius:8px;overflow:hidden;margin:0 0 14px}
+.ckl .row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid var(--grey1);font-size:13.5px}
+.ckl .row:first-child{border-top:0}
+.ckl .row.done{background:#f6f9fc}
+.ckl .row .nm{flex:1;line-height:1.35}
+.ckl .row .nm small{display:block;color:var(--muted);font-size:12px}
+.ckl .row a{color:var(--navy);font-weight:650;text-decoration:none;white-space:nowrap;font-size:12.5px}
+.ckl .row a:hover{text-decoration:underline}
+.ckl input,.confirm input{accent-color:var(--navy);width:17px;height:17px;flex:none;margin:0}
+.confirm{display:flex;gap:11px;align-items:flex-start;padding:13px 14px;border-radius:8px;background:var(--paper);font-size:13.5px;font-weight:600;margin:0 0 14px;cursor:pointer}
+.confirm input{margin-top:1px}
+.field{display:block;margin:0 0 14px}
+.field span{display:block;font-size:12.5px;font-weight:650;margin-bottom:5px}
+.field input{width:100%;font:inherit;font-size:13.5px;padding:9px 11px;border:1px solid var(--grey4);border-radius:6px}
+.field input:focus{outline:2px solid var(--navy);outline-offset:0;border-color:var(--navy)}
+.field small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.steps a{color:var(--navy);font-weight:650}
+.extlink{display:inline-flex;align-items:center;gap:6px;color:var(--navy);font-weight:650;font-size:13.5px;text-decoration:none;margin:0 0 14px}
+.extlink:hover{text-decoration:underline}
+.miniprog{font-size:12.5px;color:var(--muted);margin:0 0 8px;font-variant-numeric:tabular-nums}
+.ecell{white-space:nowrap;font-size:12px;font-weight:650;color:var(--navy);font-variant-numeric:tabular-nums}
+.ecell.zero{color:var(--grey4)}
+
+/* ---------- coordinator ---------- */
+.cview{display:none}
+.cview.show{display:block}
+.mview.hide{display:none}
+.panel{background:var(--white);border:1px solid var(--grey1);border-radius:var(--r);overflow:hidden;margin-top:18px}
+.panelhead{padding:15px 20px;border-bottom:1px solid var(--grey1);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.panelhead h3{font-family:var(--display);font-size:15.5px;margin:0}
+.panelhead span{font-size:12.5px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{
+  text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-weight:700;padding:11px 14px;border-bottom:1px solid var(--grey1);white-space:nowrap;
+}
+th.c,td.c{text-align:center}
+td{padding:11px 14px;border-bottom:1px solid var(--grey1)}
+#coordTable th.c{white-space:normal;line-height:1.35;min-width:84px}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--paper)}
+.name{font-weight:600}
+.name small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.cell{width:26px;height:26px;border-radius:6px;display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.cell.done{background:var(--navy)}
+.cell.part{background:#7fa3c0}
+.cell.none{background:var(--grey1);color:var(--grey4)}
+.cell.over{background:var(--red)}
+.bar{height:6px;background:var(--grey1);border-radius:3px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:var(--navy)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 20px;background:var(--paper);font-size:12px;color:var(--muted);align-items:center}
+.legend span{display:flex;align-items:center;gap:6px}
+.key{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--navy);color:#fff;padding:13px 20px;border-radius:8px;display:flex;align-items:center;gap:11px;
+  box-shadow:0 12px 32px rgba(0,20,38,.3);transition:.3s cubic-bezier(.2,.7,.3,1);z-index:90;font-size:14px;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:18px;height:18px;flex:none}
+
+.foot{padding:22px 34px 0;max-width:1180px;color:var(--muted);font-size:12px}
+
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:static;height:auto;padding-bottom:16px}
+  .rail nav{flex-direction:row;overflow-x:auto;padding:0 12px}
+  .rail nav button{border-left:0;border-bottom:3px solid transparent;white-space:nowrap;padding:9px 12px}
+  .rail nav button[aria-current="true"]{border-left-color:transparent;border-bottom-color:var(--red)}
+  .rail .rail-label,.motto{display:none}
+  .brand{flex-direction:row;justify-content:center;margin:0 16px 12px;padding:10px 14px}
+  .brand #drawnLogo{flex-direction:row;align-items:center;gap:10px}
+  .brand .crest{width:38px}
+  .brand .wordmark{font-size:10px}
+  .product{font-size:14px;padding-bottom:10px;text-align:center}
+  .product br{display:none}
+  .hero{grid-template-columns:1fr}
+  .shieldbox{flex-direction:row;justify-content:flex-start;gap:20px;padding:18px 24px}
+  .shieldbox svg{width:66px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .wrap,.topbar,.foot{padding-left:18px;padding-right:18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- ================= RAIL ================= -->
+  <aside class="rail">
+    <!-- ============================================================
+         LOGO
+         Official College crest, embedded so this stays a single file.
+         To use a different approved lockup, save it beside this file
+         as canterbury-logo.png (or .svg) and it will replace the crest.
+         ============================================================ -->
+    <div class="brand">
+      <img id="officialLogo" src="canterbury-logo.png" alt="">
+      <div id="drawnLogo">
+        <img class="crest" src="data:image/png;base64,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" alt="Canterbury College crest">
+        <span class="wordmark">Canterbury College</span>
+      </div>
+    </div>
+
+    <div class="product">
+      Digital Skills<br>Passport
+    </div>
+
+    <div class="rail-label">My pathways</div>
+    <nav id="railnav"></nav>
+
+    <div class="motto">
+      <b>Fortior quo paratior</b>
+      Stronger because prepared
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <div class="topbar">
+      <div class="who">
+        <div class="avatar" id="who-av">?</div>
+        <div>
+          <div class="n" id="who-n">Welcome</div>
+          <div class="r"><span id="who-r"></span> <button class="linkbtn" id="who-edit">Change</button></div>
+        </div>
+      </div>
+      <div class="duebadge"><span class="dot"></span> <span id="dueBadge">4</span> ★ Week 1 modules to complete</div>
+    </div>
+
+    <!-- ---------- MY VIEW ---------- -->
+    <div class="wrap mview" id="mview">
+      <section class="hero">
+        <div class="shieldbox">
+          <svg viewBox="0 0 120 140" aria-hidden="true">
+            <defs>
+              <clipPath id="sh"><path d="M60 4 L114 22 V78 C114 108 90 128 60 136 C30 128 6 108 6 78 V22 Z"/></clipPath>
+            </defs>
+            <g clip-path="url(#sh)">
+              <rect x="0" y="0" width="120" height="140" fill="rgba(255,255,255,.10)"/>
+              <g id="segs"></g>
+            </g>
+            <path d="M60 4 L114 22 V78 C114 108 90 128 60 136 C30 128 6 108 6 78 V22 Z" fill="none" stroke="#ffffff" stroke-width="3" opacity=".9"/>
+            <path id="shTick" d="M40 72 l14 14 28-30" fill="none" stroke="#003661" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0" style="transition:opacity .4s"/>
+          </svg>
+          <div class="pct" id="pctText">0<small>of</small>4</div>
+          <div class="cap" id="capText">Essentials<br>complete</div>
+        </div>
+        <div class="herobody">
+          <h2 id="hello">Welcome to Canterbury.</h2>
+          <p>Start with the <b>Week 1 essentials</b>: the systems you will use in every lesson. Work through the rest of your passport during Term 1. Finish any Microsoft 365 or Elevate course and it is stamped into your passport.</p>
+          <div class="stats">
+            <div class="stat on"><b id="sVerified">0</b><span>Essentials verified</span></div>
+            <div class="stat due"><b id="sDue">0</b><span>Essentials left</span></div>
+            <div class="stat"><b id="sTime">0</b><span>Minutes of essentials left</span></div>
+            <div class="stat"><b id="sStamps">0</b><span>Stamps earned</span></div>
+          </div>
+          <div class="stampwrap">
+            <h6>Your stamps <span id="stampNote"></span></h6>
+            <div class="stamps" id="stamps"></div>
+          </div>
+        </div>
+      </section>
+
+      <div id="sections"></div>
+
+      <p class="foot">Mockup for discussion. More modules will be added as they are finished.</p>
+    </div>
+
+  </main>
+</div>
+
+<!-- ================= MODAL ================= -->
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <div class="mhead">
+      <div class="ico" id="mIco"></div>
+      <div>
+        <h4 id="mTitle">Module</h4>
+        <p id="mSub">Essentials</p>
+      </div>
+      <button class="mclose" id="mClose" aria-label="Close module">&times;</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab0" aria-selected="true"><span class="num">1</span> Learn it</button>
+      <button role="tab" id="tab1" aria-selected="false"><span class="num">2</span> In our context</button>
+      <button role="tab" id="tab2" aria-selected="false"><span class="num">3</span> Check your skills</button>
+    </div>
+    <div class="mbody" id="mBody"></div>
+  </div>
+</div>
+
+<div class="namebox" id="namebox" role="dialog" aria-modal="true" aria-labelledby="nbTitle">
+  <div class="card2">
+    <div class="hd"><h4 id="nbTitle">Welcome to your Digital Skills Passport</h4><p>Add your first name so your passport is yours.</p></div>
+    <div class="bd">
+      <label>What should we call you? <input id="nbFirst" autocomplete="given-name" placeholder="Your first name"></label>
+      <p class="note">This is saved in this browser only, so your passport greets you by name. Your completions are recorded through the Microsoft Form at the end of each module.</p>
+      <div class="row"><button class="btn ghost" id="nbSkip">Skip</button><button class="btn" id="nbSave">Save</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastText">Module verified</span>
+</div>
+
+<script>
+/* ---------------- icons ---------------- */
+const I = {
+  key:'<path d="M15 7a4 4 0 1 1-3.9 5H7v3H4v-3H2l3.1-3.1A4 4 0 0 1 15 7z"/><circle cx="16" cy="8" r="1"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  teams:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15a5 5 0 0 1 5 5"/>',
+  portal:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11"/>',
+  cloud:'<path d="M6 18a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.6 1.6A3.5 3.5 0 0 1 17.5 18z"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v18h5a2 2 0 0 0 2-2z"/>',
+  check:'<path d="M9 11l3 3 6-6"/><rect x="3" y="4" width="18" height="16" rx="2"/>',
+  clip:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  spark:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/>',
+  doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-1 5.8A3 3 0 0 0 8 18a3 3 0 0 0 4 1.5V4.5A3 3 0 0 0 9 4z"/><path d="M15 4a3 3 0 0 1 3 3 3 3 0 0 1 1 5.8A3 3 0 0 1 16 18a3 3 0 0 1-4 1.5"/>',
+  cam:'<rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 11 6-3v8l-6-3z"/>',
+  type:'<path d="M4 6V4h16v2M12 4v16M9 20h6"/>',
+  cast:'<path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><circle cx="3.5" cy="19.5" r=".8" fill="#003661"/>',
+  slides:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8v5l4-2.5z"/><path d="M12 17v3M8 20h8"/>',
+  grid:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>'
+};
+const svg = k => '<svg viewBox="0 0 24 24" fill="none" stroke="#003661" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';
+
+/* ---------------- data ---------------- */
+const PATHWAYS = [
+  {id:'week1', name:'Week 1 essentials', window:'★ Week 1', now:true,
+   intro:'Complete these in your first week. They cover the systems you will use in every lesson: MyCC, your class page, Teams, Vivi, TrackOne and TASS.'},
+  {id:'setup', name:'Your Surface, apps and files', window:'Term 1',
+   intro:'Get to know your device, add extra apps and set up OneNote for your classes during Term 1.'},
+  {id:'m365', name:'Microsoft 365 tools', window:'Optional', optional:true,
+   intro:'Short Microsoft Learn courses for the Microsoft 365 tools we use most. Pick the ones you need. Some are also part of Microsoft Elevate Explorer, so completing them here ticks them off there too.'},
+  {id:'elevate', name:'Microsoft Elevate Explorer', window:'Optional', optional:true,
+   intro:'Canterbury is a Microsoft Showcase School. Complete these four steps to become a Microsoft Elevate Educator: Explorer. The learning happens on Microsoft Learn, where you earn the badges; tick each step off here so it shows on your passport.'}
+];
+
+const QG = [ // generic-but-real questions reused where a module is written but short
+];
+
+const L = 'https://learn.microsoft.com/training/modules/';
+const MODULES = [
+ /* Linked modules: each opens its own page. Keep the module file in the same folder as this dashboard. */
+ {id:'introMycc', p:'week1', ico:'portal', t:'Introduction to MyCC', min:8, fmt:'Interactive guide', href:'introduction-to-mycc.html',
+  b:'A tour of the MyCC home page: your timetable, rolls in TASS, covers and room changes, quick links and the calendar.'},
+ {id:'classPage', p:'week1', ico:'book', t:'Setting up your class page', min:10, fmt:'Interactive guide', href:'setting-up-your-class-page.html',
+  b:'Practise setting up a class page: banner, welcome message in Class News, the current unit and useful links.'},
+ {id:'teams', p:'week1', ico:'teams', t:'Teams at Canterbury', min:8, fmt:'Interactive guide', href:'teams-at-canterbury.html',
+  b:'Find your class teams, set up a Class Notebook and activate each team, check All Staff and set your notifications.'},
+ {id:'vivi', p:'week1', ico:'cast', t:'Sharing your screen with Vivi', min:10, fmt:'Interactive guide', href:'vivi-screen-sharing.html',
+  b:'Connect to the classroom display with the room code, share your screen, play videos and use the whiteboard, timers and polls.'},
+ {id:'trackone', p:'week1', ico:'chart', t:'Getting to know your classes in TrackOne', min:12, fmt:'Interactive guide', href:'trackone-your-classes.html',
+  b:'Open each class at the start of term to see past results, engagement, trends and focus students, then plan with the Class Placemat.'},
+ {id:'tass', p:'week1', ico:'clip', t:'TASS basics: rolls, timetable and student notes', min:10, fmt:'Interactive guide', href:'tass-basics.html',
+  b:'Mark rolls, read your timetable and spot covers, find a student with Student Search and add positive or negative notes.'},
+ {id:'surface', p:'setup', ico:'portal', t:'Getting to know your Surface Pro', min:10, fmt:'Interactive guide', href:'your-surface-pro.html',
+  b:'Explore your Surface Pro 9, sign in for the first time, get software from Company Portal, pair your pen and use the cameras.'},
+ {id:'companyPortal', p:'setup', ico:'grid', t:'Getting extra apps from Company Portal', min:6, fmt:'Interactive guide', href:'company-portal.html',
+  b:'Find, install and check extra apps the college has approved, and know which ones need a licence.'},
+ {id:'onenoteCN', p:'setup', ico:'doc', t:'Setting up your OneNote Class Notebook', min:12, fmt:'Interactive guide', href:'onenote-class-notebook.html',
+  b:'Set up the Class Notebook in your class Team, activate the Team, then add, distribute and share pages in the OneNote app.'},
+
+ /* Microsoft 365 tools: one recommended Microsoft Learn module per tool, self-reported here */
+ {id:'toolTeams', p:'m365', kind:'tool', ico:'teams', t:'Microsoft Teams', fmt:'On Microsoft Learn', size:'10 units', elevate:true,
+  b:'How a class team is structured: channels, files, posts, meetings and Assignments.',
+  course:['Get started with Microsoft Teams for Education', L+'get-started-microsoft-teams-education/', 'Written for K-12 educators'],
+  also:['Guide assessment with Copilot in Microsoft Teams', L+'guide-assessment-copilot-microsoft-teams/', 'Rubrics, feedback and AI expectations in Assignments']},
+ {id:'toolOneNote', p:'m365', kind:'tool', ico:'book', t:'OneNote', fmt:'On Microsoft Learn', size:'6 units', elevate:true,
+  b:'Use digital notebooks to organise content and support note taking, collaboration and reflection.',
+  course:['Get started with OneNote for education', L+'get-started-with-onenote/', 'Written for K-12 educators']},
+ {id:'toolCopilot', p:'m365', kind:'tool', ico:'spark', t:'Copilot', fmt:'On Microsoft Learn', size:'65 min',
+  b:'Use Copilot Chat to plan and personalise learning, write better prompts and check what AI gives you.',
+  course:['Enhance teaching and learning with Microsoft 365 Copilot Chat', L+'enhance-teaching-learning-microsoft-copilot/', 'Written for K-12 and higher education educators'],
+  also:['Create instructional materials with Teach in Microsoft 365 Copilot', L+'create-instructional-materials-teach-microsoft-365-copilot/', 'Lesson plans, quizzes, rubrics and flashcards']},
+ {id:'toolForms', p:'m365', kind:'tool', ico:'clip', t:'Microsoft Forms', fmt:'On Microsoft Learn', size:'11 units', elevate:true,
+  b:'Build quizzes, surveys and polls that give students a voice and make marking quicker.',
+  course:['Create authentic assessments with Microsoft Forms', L+'create-authentic-assessments-microsoft-forms/', 'Written for K-12 educators']},
+ {id:'toolPowerPoint', p:'m365', kind:'tool', ico:'slides', t:'PowerPoint', fmt:'On Microsoft Learn', size:'10 units', elevate:true,
+  b:'Record narrated lessons with PowerPoint so students can learn before or after class.',
+  course:['Flipped instruction with Record feature in PowerPoint', L+'flipped-instruction-powerpoint-recorder/', 'Written for K-12 educators'],
+  also:['Build effective presentations with AI', L+'present-copilot-microsoft-powerpoint/', 'Copilot in PowerPoint. Written for business users']},
+ {id:'toolWord', p:'m365', kind:'tool', ico:'doc', t:'Word', fmt:'On Microsoft Learn', size:'6 units',
+  b:'Draft, edit and improve documents with Copilot in Word.',
+  course:['Draft impactful documents using AI', L+'draft-impactful-documents-using-ai/', 'Copilot in Word. Written for business users'],
+  also:['Empower every student with an inclusive classroom', L+'empower-every-student-with-inclusive-classroom/', 'Accessibility and reading tools across Microsoft 365']},
+ {id:'toolExcel', p:'m365', kind:'tool', ico:'grid', t:'Excel', fmt:'On Microsoft Learn', size:'6 units',
+  b:'Analyse and chart data in Excel with Copilot, for example class results or survey data.',
+  course:['Analyze and visualize data using Microsoft Copilot', L+'analyze-visualize-data-copilot/', 'Copilot in Excel. Written for business users']},
+ {id:'toolOutlook', p:'m365', kind:'tool', ico:'mail', t:'Outlook', fmt:'On Microsoft Learn', size:'9 units',
+  b:'Summarise long email threads, draft replies and set up inbox rules with Copilot Chat in Outlook.',
+  course:['Manage email efficiently with Microsoft Outlook and Copilot Chat', L+'manage-email-efficiently/', 'Written for business users'],
+  also:['Manage your calendar in new Outlook for Windows', L+'manage-calendar-new-outlook-windows/', 'Calendar basics without Copilot']},
+ {id:'toolClipchamp', p:'m365', kind:'tool', ico:'cam', t:'Clipchamp', fmt:'On Microsoft Learn', size:'9 units',
+  b:'Edit and polish videos in Clipchamp: transitions, colour, effects and exporting.',
+  course:['Perfect the cut: postproduction and enhancement with Microsoft Clipchamp', L+'perfect-cut/', 'For educators and students. Uses an animation project as the example']},
+
+ /* Elevate Explorer: completed on Microsoft Learn, self-reported here */
+ {id:'learnProfile', p:'elevate', kind:'elevate', ico:'key', t:'Set up your Microsoft Learn profile', fmt:'On Microsoft Learn', size:'About 5 min',
+  b:'Sign in to Microsoft Learn with your Canterbury account. Your badges and trophies are saved to this profile.'},
+ {id:'explorerGeneral', p:'elevate', kind:'elevate', ico:'book', t:'Learning path: Explorer (General)', fmt:'On Microsoft Learn', size:'5 modules',
+  path:'https://learn.microsoft.com/training/paths/elevate-educator-explorer-general',
+  b:'Teams for Education, recording in PowerPoint, OneNote, Microsoft Forms and cybersecurity in the classroom.',
+  mods:[
+   ['Get started with Microsoft Teams for Education','https://learn.microsoft.com/training/modules/get-started-microsoft-teams-education/'],
+   ['Flipped instruction with Record feature in PowerPoint','https://learn.microsoft.com/training/modules/flipped-instruction-powerpoint-recorder/'],
+   ['Get started with OneNote for education','https://learn.microsoft.com/training/modules/get-started-with-onenote/'],
+   ['Create authentic assessments with Microsoft Forms','https://learn.microsoft.com/training/modules/create-authentic-assessments-microsoft-forms/'],
+   ['Build cybersecurity resilience in K-12 classrooms with Microsoft tools','https://learn.microsoft.com/training/modules/build-cybersecurity-resilience-k-12-classrooms-microsoft-tools/']
+  ]},
+ {id:'explorerAI', p:'elevate', kind:'elevate', ico:'spark', t:'Learning path: Explorer (AI)', fmt:'On Microsoft Learn', size:'2 modules',
+  path:'https://learn.microsoft.com/training/paths/elevate-educator-explorer-ai',
+  b:'What AI can and cannot do in your classroom, and how to build a reflective AI practice over time.',
+  mods:[
+   ['Know where to leverage AI in your classroom','https://learn.microsoft.com/training/modules/know-where-leverage-ai-classroom/'],
+   ['Build a reflective AI practice over time','https://learn.microsoft.com/training/modules/build-reflective-ai-practice-over-time/']
+  ]},
+ {id:'elevateApply', p:'elevate', kind:'elevate', ico:'shield', t:'Apply to become an Elevate Explorer', fmt:'Online application', size:'About 10 min',
+  needs:['explorerGeneral','explorerAI'],
+  b:'With both learning paths complete, submit your Explorer application to Microsoft.'},
+
+];
+
+/* ---------------- state ---------------- */
+const state = {};
+MODULES.forEach(m => state[m.id] = {status: m.draft ? 'draft' : 'todo', score:null, ticks:[], confirm:false, link:''});
+
+/* Optional: paste a Microsoft Forms link here. When set, completing an Elevate step opens it in a new tab
+   so the completion is recorded alongside the other Forms checks. */
+const ELEVATE_FORM_URL = '';
+const isOptional = m => PATHWAYS.find(p=>p.id===m.p).optional;
+const coreModules = () => MODULES.filter(m=>!m.draft && PATHWAYS.find(p=>p.id===m.p).now);
+const isLocked = m => m.needs && !m.needs.every(id=>state[id].status==='verified');
+
+let filter = 'all', current = null;
+
+/* ---------------- render ---------------- */
+const railnav = document.getElementById('railnav');
+function renderRail(){
+  const counts = {all: MODULES.filter(m=>!m.draft).length};
+  PATHWAYS.forEach(p => counts[p.id] = MODULES.filter(m=>m.p===p.id).length);
+  const items = [{id:'all',name:'All modules'}].concat(PATHWAYS);
+  railnav.innerHTML = items.map(p =>
+    `<button data-f="${p.id}" aria-current="${filter===p.id}">${p.name}<span class="count">${counts[p.id]}</span></button>`
+  ).join('');
+  railnav.querySelectorAll('button').forEach(b => b.onclick = () => {filter=b.dataset.f; renderRail(); renderSections();});
+}
+
+const statusLabel = {verified:'Verified', progress:'In progress', todo:'Not started', draft:'Coming soon'};
+
+function renderSections(){
+  const host = document.getElementById('sections');
+  const list = PATHWAYS.filter(p => filter==='all' || filter===p.id);
+  host.innerHTML = list.map(p => {
+    const mods = MODULES.filter(m=>m.p===p.id);
+    const live = mods.filter(m=>!m.draft);
+    const done = live.filter(m=>state[m.id].status==='verified').length;
+    const pct = live.length ? Math.round(done/live.length*100) : 0;
+    return `<section class="sec">
+      <div class="sechead">
+        <h3>${p.name}</h3>
+        <span class="window${p.now?' now':''}${p.optional?' opt':''}">${p.window}</span>
+        <span class="prog">${done} of ${live.length} ${p.optional?'complete':'verified'}</span>
+      </div>
+      <div class="secline"><i style="width:${pct}%"></i></div>
+      ${p.intro?`<p class="blurb" style="margin:-6px 0 14px;max-width:78ch;font-size:13px">${p.intro}</p>`:''}
+      <div class="cards">${mods.map(cardHTML).join('')}</div>
+    </section>`;
+  }).join('');
+  host.querySelectorAll('button.card').forEach(c => c.onclick = () => openModule(c.dataset.id));
+  updateStats();
+}
+
+function cardHTML(m){
+  const st = state[m.id].status;
+  if(m.href) return linkCardHTML(m, st);
+  if(m.kind==='elevate' || m.kind==='tool') return elevateCardHTML(m, st);
+  const cls = st==='verified'?'verified':st==='progress'?'progress':st==='draft'?'locked':'';
+  const cta = st==='verified' ? 'Review module' : st==='progress' ? 'Continue' : st==='draft' ? 'Coming soon' : 'Start module';
+  return `<${st==='draft'?'div':'button'} class="card ${cls}" data-id="${m.id}"${st==='draft'?'':' type="button"'}>
+    <div class="cardtop">
+      <div class="ico">${svg(m.ico)}</div>
+      <div><div class="ctitle">${m.t}</div></div>
+    </div>
+    <div class="blurb">${m.b}</div>
+    <div class="meta">
+      <span class="pill ${st}">${statusLabel[st]}</span>
+      <span>${m.fmt}</span><span class="sep"></span><span>${m.min} min</span>
+    </div>
+    <div class="cardfoot">
+      <span class="go">${cta} ${st==='draft'?'':'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}</span>
+      <span class="score">${state[m.id].score ? state[m.id].score : ''}</span>
+    </div>
+  </${st==='draft'?'div':'button'}>`;
+}
+
+function linkCardHTML(m, st){
+  const cls = st==='verified'?'verified':st==='progress'?'progress':'';
+  const cta = st==='verified' ? 'Review module' : st==='progress' ? 'Continue' : 'Start module';
+  return `<a class="card ${cls}" data-id="${m.id}" href="${m.href}">
+    <div class="cardtop">
+      <div class="ico">${svg(m.ico)}</div>
+      <div><div class="ctitle">${m.t}</div></div>
+    </div>
+    <div class="blurb">${m.b}</div>
+    <div class="meta">
+      <span class="pill ${st}">${statusLabel[st]}</span>
+      <span>${m.fmt}</span><span class="sep"></span><span>${m.min} min</span>
+    </div>
+    <div class="cardfoot">
+      <span class="go">${cta} <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      <span class="score">Opens the module</span>
+    </div>
+  </a>`;
+}
+
+function elevateCardHTML(m, st){
+  const locked = isLocked(m);
+  const cls = locked?'locked':st==='verified'?'verified':st==='progress'?'progress':'';
+  const pill = locked ? '<span class="pill draft">Locked</span>'
+    : `<span class="pill ${st==='verified'?'self':st}">${st==='verified'?'Completed':statusLabel[st]}</span>`;
+  const cta = locked ? 'Finish both learning paths first' : st==='verified' ? 'Review' : st==='progress' ? 'Continue' : 'Start';
+  let foot = '';
+  if(m.mods && !locked){ const n = state[m.id].ticks.filter(Boolean).length; foot = n ? n+' of '+m.mods.length+' modules ticked' : ''; }
+  if(m.elevate) foot = 'Also counts for Elevate';
+  return `<${locked?'div':'button'} class="card ${cls}" data-id="${m.id}"${locked?'':' type="button"'}>
+    <div class="cardtop">
+      <div class="ico">${svg(m.ico)}</div>
+      <div><div class="ctitle">${m.t}</div></div>
+    </div>
+    <div class="blurb">${m.b}</div>
+    <div class="meta">${pill}<span>${m.fmt}</span><span class="sep"></span><span>${m.size}</span></div>
+    <div class="cardfoot">
+      <span class="go">${cta} ${locked?'':'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'}</span>
+      <span class="score">${foot}</span>
+    </div>
+  </${locked?'div':'button'}>`;
+}
+
+const shownStamps = new Set();
+function updateStats(){
+  const live = coreModules();
+  const v = live.filter(m=>state[m.id].status==='verified').length;
+  const due = live.length - v;
+  const mins = live.filter(m=>state[m.id].status!=='verified').reduce((s,m)=>s+m.min,0);
+  document.getElementById('sVerified').textContent = v;
+  document.getElementById('sDue').textContent = due;
+  document.getElementById('dueBadge').textContent = due;
+  document.getElementById('sTime').textContent = mins;
+
+  /* shield: one band per essential module, filled bottom-up as each is verified */
+  const n = live.length, h = 140/n;
+  document.getElementById('segs').innerHTML = live.map((m,i) => {
+    const y = 140 - (i+1)*h;
+    return `<rect class="seg" x="0" y="${y}" width="120" height="${h}" fill="#fff" fill-opacity="${i<v?.92:0}"/>`
+      + (i ? `<line x1="0" x2="120" y1="${140-i*h}" y2="${140-i*h}" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>` : '');
+  }).join('');
+  const all = v===n;
+  document.getElementById('shTick').setAttribute('opacity', all?1:0);
+  document.getElementById('pctText').innerHTML = all ? 'Done' : `${v}<small>of</small>${n}`;
+  document.getElementById('capText').innerHTML = all ? 'Essentials<br>complete' : 'Essentials<br>verified';
+
+  /* stamps: every optional module completed, plus a pathway stamp for Elevate Explorer */
+  const opt = MODULES.filter(m=>isOptional(m) && m.kind==='tool' && state[m.id].status==='verified');
+  const elev = MODULES.filter(m=>m.p==='elevate');
+  const stamps = opt.map(m=>({id:m.id, ico:m.ico, t:m.t}));
+  if(elev.every(m=>state[m.id].status==='verified')) stamps.unshift({id:'elevateDone', ico:'shield', t:'Elevate Explorer', big:true});
+  document.getElementById('sStamps').textContent = stamps.length;
+  document.getElementById('stampNote').textContent = stamps.length ? '' : '';
+  document.getElementById('stamps').innerHTML = stamps.length
+    ? stamps.map(x => `<div class="stamp${x.big?' big':''}${shownStamps.has(x.id)?'':' new'}"><div class="disc">${svg(x.ico)}</div>${x.t}</div>`).join('')
+    : '<div class="empty"><i></i>Complete any Microsoft 365 tools course or the Microsoft Elevate Explorer pathway to earn your first stamp.</div>';
+  stamps.forEach(x=>shownStamps.add(x.id));
+}
+
+/* ---------------- modal ---------------- */
+const scrim = document.getElementById('scrim'), mBody = document.getElementById('mBody');
+let tab = 0;
+
+function openModule(id){
+  current = MODULES.find(m=>m.id===id);
+  document.querySelector('.modal').classList.toggle('solo', current.kind==='elevate' || current.kind==='tool');
+  if(current.kind==='elevate' || current.kind==='tool') return openElevate(current);
+  if(state[id].status==='todo') state[id].status='progress';
+  document.getElementById('mTitle').textContent = current.t;
+  document.getElementById('mSub').textContent = PATHWAYS.find(p=>p.id===current.p).name + ' · ' + current.fmt + ' · ' + current.min + ' min';
+  document.getElementById('mIco').innerHTML = svg(current.ico).replace(/stroke="#003661"/,'stroke="#fff"');
+  tab = 0; renderTab();
+  scrim.classList.add('open');
+  document.getElementById('mClose').focus();
+}
+function closeModule(){ scrim.classList.remove('open'); renderSections(); }
+document.getElementById('mClose').onclick = closeModule;
+scrim.onclick = e => { if(e.target===scrim) closeModule(); };
+document.addEventListener('keydown', e => { if(e.key==='Escape' && scrim.classList.contains('open')) closeModule(); });
+[0,1,2].forEach(i => document.getElementById('tab'+i).onclick = () => {tab=i; renderTab();});
+
+function renderTab(){
+  [0,1,2].forEach(i => document.getElementById('tab'+i).setAttribute('aria-selected', i===tab));
+  const m = current;
+  if(tab===0){
+    mBody.innerHTML = `
+      <div class="player">
+        <div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 8-14 8z"/></svg></div>
+        <div class="lbl">${m.fmt} · ${m.min} min · Recorded at Canterbury</div>
+      </div>
+      <h5>What this module covers</h5>
+      <p>${m.b}</p>
+      <ul><li>How the tool is set up in our tenancy</li><li>The two or three things that most often go wrong here</li><li>Who to ask when it does</li></ul>
+      <p style="color:#5d6771;font-size:13px">Recorded by the Digital Learning team with the tool owner. Captions and a transcript are provided.</p>`;
+  }
+  if(tab===1){
+    mBody.innerHTML = `<h5>How this works at Canterbury</h5>
+      <ul>${m.ctx.map(c=>`<li>${c}</li>`).join('')}</ul>
+      <div class="callout"><b>${m.call[0]}</b>${m.call[1]}</div>`;
+  }
+  if(tab===2) renderQuiz();
+  mBody.scrollTop = 0;
+}
+
+function renderQuiz(){
+  const m = current;
+  mBody.innerHTML = `
+    <div class="qmeta"><span><b>5</b> questions</span><span><b>4 correct</b> to pass</span><span>Unlimited attempts</span><span>About 3 minutes</span></div>
+    <div class="result" id="result"></div>
+    <div id="qs">${m.q.map((q,i)=>`
+      <div class="q" data-i="${i}">
+        <div class="qtext"><i>${i+1}</i><span>${q.q}</span></div>
+        ${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${o}</span></label>`).join('')}
+      </div>`).join('')}</div>
+    <div class="qfoot">
+      <button class="btn" id="markBtn">Submit check</button>
+      <button class="btn ghost" id="backBtn">Back to the video</button>
+    </div>`;
+  document.getElementById('backBtn').onclick = () => {tab=0; renderTab();};
+  document.getElementById('markBtn').onclick = mark;
+}
+
+function mark(){
+  const m = current;
+  let score = 0, answered = 0;
+  m.q.forEach((q,i)=>{
+    const el = document.querySelector(`.q[data-i="${i}"]`);
+    const sel = el.querySelector('input:checked');
+    el.classList.add('marked');
+    if(sel) answered++;
+    el.querySelectorAll('.opt').forEach((opt,j)=>{
+      opt.querySelector('input').disabled = true;
+      if(j===q.a){ opt.classList.add('correct'); opt.insertAdjacentHTML('beforeend','<span class="tick ok">Correct</span>'); }
+      else if(sel && +sel.value===j){ opt.classList.add('chosen-wrong'); opt.insertAdjacentHTML('beforeend','<span class="tick no">Your answer</span>'); }
+    });
+    if(sel && +sel.value===q.a) score++;
+  });
+  const res = document.getElementById('result');
+  const pass = score>=4;
+  res.className = 'result show ' + (pass?'pass':'fail');
+  res.innerHTML = pass
+    ? `<b>Passed: ${score} out of 5</b>Signed off on your passport at ${new Date().toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'})}. Your Head of Department can see this module as complete.`
+    : `<b>Not yet: ${score} out of 5</b>You need 4 to pass. The answers above show where to look; the section of the video covering each one is linked in the transcript. Have another go when you are ready.`;
+  document.getElementById('markBtn').textContent = pass ? 'Close module' : 'Try again';
+  document.getElementById('markBtn').onclick = pass ? closeModule : renderQuiz;
+  if(pass){
+    state[m.id].status = 'verified';
+    state[m.id].score = score + '/5';
+    toast(`${m.t} verified`);
+  }
+  res.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+/* ---------------- elevate explorer modal ---------------- */
+const EXT = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+
+function openElevate(m){
+  if(state[m.id].status==='todo') state[m.id].status='progress';
+  document.getElementById('mTitle').textContent = m.t;
+  document.getElementById('mSub').textContent = PATHWAYS.find(p=>p.id===m.p).name + ' · ' + m.fmt + ' · ' + m.size;
+  document.getElementById('mIco').innerHTML = svg(m.ico).replace(/stroke="#003661"/,'stroke="#fff"');
+  renderElevate(m);
+  scrim.classList.add('open');
+  document.getElementById('mClose').focus();
+}
+
+function renderElevate(m){
+  const s = state[m.id], done = s.status==='verified';
+  let html = '';
+
+  if(m.id==='learnProfile'){
+    html = `
+      <h5>Why you need a Learn profile</h5>
+      <p>Microsoft Learn is Microsoft's free training site. The two Explorer learning paths are completed there, and the badges and trophies you earn are saved to your Learn profile, not to this passport.</p>
+      <h5>Set it up</h5>
+      <ol class="steps">
+        <li>Go to <a href="https://learn.microsoft.com" target="_blank" rel="noopener">learn.microsoft.com</a> and select <b>Sign in</b> (top right).</li>
+        <li>Sign in with your Canterbury account, for example <b>j.jenkins@canterbury.qld.edu.au</b>. Use the same account for every step so your badges stay together.</li>
+        <li>Follow the prompts to create your profile.</li>
+        <li>Select your profile picture, then <b>Profile</b>. Your badges and trophies appear under <b>Achievements</b>.</li>
+        <li>Copy the web address of your profile page and paste it below.</li>
+      </ol>
+      <label class="field"><span>Your Microsoft Learn profile link</span>
+        <input id="eLink" type="url" placeholder="https://learn.microsoft.com/..." value="${s.link}" ${done?'disabled':''}>
+        <small>This lets the Digital Learning team see your Explorer badges.</small></label>
+      <label class="confirm"><input type="checkbox" id="eConfirm" ${s.confirm?'checked':''} ${done?'disabled':''}>
+        I have signed in to Microsoft Learn and can see my profile.</label>`;
+  }
+
+  if(m.mods){
+    const n = s.ticks.filter(Boolean).length;
+    html = `
+      <p>${m.b} Complete each module on Microsoft Learn, including its knowledge check, then tick it off here.</p>
+      ${state.learnProfile.status!=='verified'?`<div class="callout"><b>Sign in to Learn first</b>Set up your Microsoft Learn profile before you start, so your progress and badges are saved.</div>`:''}
+      <a class="extlink" href="${m.path}" target="_blank" rel="noopener">Open the learning path on Microsoft Learn ${EXT}</a>
+      <div class="miniprog" id="eProg">${n} of ${m.mods.length} modules ticked</div>
+      <div class="ckl">${m.mods.map((x,i)=>`
+        <label class="row${s.ticks[i]?' done':''}">
+          <input type="checkbox" data-i="${i}" ${s.ticks[i]?'checked':''} ${done?'disabled':''}>
+          <span class="nm">${x[0]}</span>
+          <a href="${x[1]}" target="_blank" rel="noopener">Open ${EXT}</a>
+        </label>`).join('')}</div>
+      <label class="confirm"><input type="checkbox" id="eConfirm" ${s.confirm?'checked':''} ${done?'disabled':''}>
+        I have completed the whole learning path and the trophy shows in my Learn profile achievements.</label>`;
+  }
+
+  if(m.kind==='tool'){
+    html = `
+      <p>${m.b}</p>
+      ${state.learnProfile.status!=='verified'?`<div class="callout"><b>Sign in to Microsoft Learn</b>Use your Canterbury account on Microsoft Learn so your progress and badges are saved. The <span style="font-weight:700">Set up your Microsoft Learn profile</span> step in Microsoft Elevate Explorer shows you how.</div>`:''}
+      <h5>Recommended course</h5>
+      <div class="ckl"><div class="row">
+        <span class="nm">${m.course[0]}<small>${m.course[2]}</small></span>
+        <a href="${m.course[1]}" target="_blank" rel="noopener">Open ${EXT}</a>
+      </div></div>
+      ${m.also?`<h5>Want more?</h5>
+      <div class="ckl"><div class="row">
+        <span class="nm">${m.also[0]}<small>${m.also[2]}. Optional</small></span>
+        <a href="${m.also[1]}" target="_blank" rel="noopener">Open ${EXT}</a>
+      </div></div>`:''}
+      ${m.elevate?`<p class="miniprog">This course is also part of Microsoft Elevate Explorer (General). Completing it here ticks it off there too.</p>`:''}
+      <label class="confirm"><input type="checkbox" id="eConfirm" ${s.confirm?'checked':''} ${done?'disabled':''}>
+        I have completed the recommended course on Microsoft Learn, including its knowledge check.</label>`;
+  }
+
+  if(m.id==='elevateApply'){
+    html = `
+      <p>You have finished both Explorer learning paths. The last step is applying to Microsoft.</p>
+      <ol class="steps">
+        <li>Open the Microsoft Elevate for Educators application at <a href="https://aka.ms/MicrosoftElevateforEducators" target="_blank" rel="noopener">aka.ms/MicrosoftElevateforEducators</a>.</li>
+        <li>Sign in with the same Canterbury account you used on Microsoft Learn.</li>
+        <li>Apply for <b>Elevate Educator: Explorer</b>.</li>
+      </ol>
+      <div class="callout"><b>What comes next</b>Explorer is the first level of the program. Speak with the Digital Learning team if you would like to work towards Expert.</div>
+      <label class="confirm"><input type="checkbox" id="eConfirm" ${s.confirm?'checked':''} ${done?'disabled':''}>
+        I have submitted my Elevate Explorer application.</label>`;
+  }
+
+  html += `
+    <div class="result ${done?'show pass':''}" id="eResult">${done?'<b>Completed</b>This step is on your passport.':''}</div>
+    <div class="qfoot">
+      <button class="btn" id="eDone">${done?'Close':'Mark as complete'}</button>
+      ${done?'':'<button class="btn ghost" id="eLater">Save and close</button>'}
+    </div>`;
+  mBody.innerHTML = html;
+  mBody.scrollTop = 0;
+
+  if(done){ document.getElementById('eDone').onclick = closeModule; return; }
+
+  const btn = document.getElementById('eDone'), conf = document.getElementById('eConfirm'), link = document.getElementById('eLink');
+  const ready = () => {
+    let ok = conf.checked;
+    if(m.mods) ok = ok && m.mods.every((_,i)=>s.ticks[i]);
+    if(link) ok = ok && /^https?:\/\/(\S+\.)?microsoft\.com\/\S+/i.test(link.value.trim());
+    btn.disabled = !ok;
+  };
+  mBody.querySelectorAll('.ckl input').forEach(cb => cb.onchange = () => {
+    s.ticks[+cb.dataset.i] = cb.checked;
+    syncShared(m);
+    cb.closest('.row').classList.toggle('done', cb.checked);
+    document.getElementById('eProg').textContent = s.ticks.filter(Boolean).length + ' of ' + m.mods.length + ' modules ticked';
+    ready();
+  });
+  conf.onchange = () => { s.confirm = conf.checked; ready(); };
+  if(link) link.oninput = () => { s.link = link.value.trim(); ready(); };
+  document.getElementById('eLater').onclick = closeModule;
+  btn.onclick = () => {
+    s.status = 'verified';
+    syncShared(m);
+    if(ELEVATE_FORM_URL) window.open(ELEVATE_FORM_URL, '_blank', 'noopener');
+    toast(m.t + ' complete');
+    const allDone = MODULES.filter(x=>x.p==='elevate').every(x=>state[x.id].status==='verified');
+    renderElevate(m);
+    if(allDone){
+      const r = document.getElementById('eResult');
+      r.innerHTML = '<b>Microsoft Elevate Explorer pathway complete</b>All four steps are on your passport. Well done.';
+    }
+  };
+  ready();
+}
+
+/* Courses shared between Microsoft 365 tools and Elevate Explorer count once */
+function syncShared(m){
+  const tools = MODULES.filter(x=>x.kind==='tool');
+  const paths = MODULES.filter(x=>x.mods);
+  if(m.kind==='tool'){
+    paths.forEach(pm => pm.mods.forEach((x,i) => {
+      if(x[1]===m.course[1]){
+        state[pm.id].ticks[i] = true;
+        if(state[pm.id].status==='todo') state[pm.id].status = 'progress';
+      }
+    }));
+  }
+  if(m.mods){
+    m.mods.forEach((x,i) => {
+      if(!state[m.id].ticks[i]) return;
+      tools.filter(t=>t.course[1]===x[1]).forEach(t => { state[t.id].status = 'verified'; state[t.id].confirm = true; });
+    });
+  }
+}
+
+/* ---------------- toast ---------------- */
+let tTimer;
+function toast(msg){
+  document.getElementById('toastText').textContent = msg;
+  const t = document.getElementById('toast');
+  t.classList.add('show'); clearTimeout(tTimer);
+  tTimer = setTimeout(()=>t.classList.remove('show'), 3600);
+}
+
+/* ---------------- logo slot ---------------- */
+/* If canterbury-logo.png (or .svg) sits beside this file, use it instead of the drawn lockup. */
+(function(){
+  const img = document.getElementById('officialLogo');
+  const drawn = document.getElementById('drawnLogo');
+  let tried = false;
+  img.onload = () => { img.style.display='block'; drawn.style.display='none'; };
+  img.onerror = () => {
+    if(!tried){ tried = true; img.src = 'canterbury-logo.svg'; return; }
+    img.remove();
+  };
+})();
+
+/* ---------------- who is this? (saved in this browser) ---------------- */
+const ME_KEY = 'ccPassport.me';
+function loadMe(){ try{ return JSON.parse(localStorage.getItem(ME_KEY)||'null'); }catch(e){ return null; } }
+function saveMe(me){ try{ localStorage.setItem(ME_KEY, JSON.stringify(me)); }catch(e){} }
+function showMe(){
+  const me = loadMe();
+  const full = me ? me.first : '';
+  document.getElementById('who-n').textContent = full || 'Welcome';
+  document.getElementById('who-av').textContent = me ? (me.first[0]||'?').toUpperCase() : '?';
+  document.getElementById('who-r').textContent = me ? 'New staff ·' : '';
+  document.getElementById('who-edit').textContent = me ? 'Change' : 'Add your name';
+  document.getElementById('hello').textContent = me && me.first ? `Welcome to Canterbury, ${me.first}.` : 'Welcome to Canterbury.';
+}
+function openNameBox(){
+  const me = loadMe() || {};
+  document.getElementById('nbFirst').value = me.first||'';
+  document.getElementById('namebox').classList.add('open'); document.getElementById('nbFirst').focus();
+}
+function closeNameBox(){ document.getElementById('namebox').classList.remove('open'); }
+document.getElementById('who-edit').onclick = openNameBox;
+document.getElementById('nbSkip').onclick = () => { try{ sessionStorage.setItem('ccPassport.skip','1'); }catch(e){} closeNameBox(); };
+document.getElementById('nbSave').onclick = () => {
+  const first = document.getElementById('nbFirst').value.trim();
+  if(!first){ document.getElementById('nbFirst').focus(); return; }
+  saveMe({first});
+  closeNameBox(); showMe(); toast('Saved. Welcome, '+first+'.');
+};
+document.getElementById('nbFirst').onkeydown = e => { if(e.key==='Enter') document.getElementById('nbSave').click(); };
+showMe();
+(function(){ let skipped=false; try{ skipped = sessionStorage.getItem('ccPassport.skip')==='1'; }catch(e){} if(!loadMe() && !skipped) openNameBox(); })();
+
+/* ---------------- init ---------------- */
+renderRail(); renderSections();
+</script>
+</body>
+</html>

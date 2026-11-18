@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting to know your Surface Pro | Digital Skills Passport</title>
+<style>
+:root{
+  --navy:#003461; --navy-deep:#00213f; --red:#C3122F; --red-soft:#fbe9ec;
+  --paper:#f2f4f7; --white:#fff; --ink:#15212d; --muted:#5a6774; --line:#dbe1e8;
+  --ok:#2e6b39; --ok-soft:#e8f3ea;
+  --title:"Arial Nova","Arial",sans-serif;
+  --body:"Calibri","Carlito","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);font-size:16px;line-height:1.5;color:var(--ink);background:var(--paper)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--title);letter-spacing:-.01em;margin:0}
+
+.head{background:var(--navy);color:#fff;padding:22px 32px 0}
+.head-in{max-width:1240px;margin:0 auto}
+.crumb{font-size:14px;color:#a9c3dc}
+.head h1{font-size:30px;font-weight:700;margin:4px 0 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{font-size:13px;padding:3px 10px;border-radius:4px;background:rgba(255,255,255,.12);color:#e3edf6}
+.chip.star{background:#fff;color:var(--navy);font-weight:700}
+.tabs{display:flex;gap:4px}
+.tabs button{background:none;border:0;color:#b9cfe3;padding:12px 16px 13px;font-weight:700;border-bottom:4px solid transparent}
+.tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--red)}
+.tabs button span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.15);font-size:12px;margin-right:6px}
+.tabs button[aria-selected="true"] span{background:var(--red)}
+.page{max-width:1240px;margin:0 auto;padding:26px 32px 60px}
+.panel{display:none}.panel.on{display:block}
+.intro{max-width:72ch;margin:0 0 18px;color:var(--muted)}
+.foot{margin-top:14px;font-size:13.5px;color:var(--muted)}
+h2.sec{font-size:20px;color:var(--navy);margin:34px 0 4px}
+.secsub{color:var(--muted);margin:0 0 14px}
+
+/* ---------- explorer ---------- */
+.explore{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.stage{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:14px 16px 10px}
+.viewbar{display:flex;gap:6px;margin-bottom:6px;align-items:center}
+.viewbar button{border:0;background:#e6ebf0;color:var(--muted);padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.viewbar button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.viewbar small{margin-left:auto;color:var(--muted);font-size:13.5px}
+.stage svg{width:100%;height:auto;display:block}
+.hs{cursor:pointer}
+.hs circle.dot{fill:var(--red);stroke:#fff;stroke-width:3;transition:r .15s}
+.hs text{fill:#fff;font:700 15px Arial,sans-serif;pointer-events:none}
+.hs:hover circle.dot,.hs.on circle.dot{r:17}
+.hs.on circle.dot{fill:var(--navy)}
+.hs .ring{fill:none;stroke:var(--red);stroke-width:2;opacity:.5;animation:ring 1.8s infinite}
+.hs.seen .ring{display:none}
+@keyframes ring{0%{r:14;opacity:.6}100%{r:26;opacity:0}}
+.info{background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:sticky;top:16px}
+.info-top{background:var(--navy);color:#fff;padding:14px 18px}
+.info-top small{color:#a9c3dc;font-size:13px}
+.info-top h3{font-size:19px;margin-top:2px}
+.info-body{padding:14px 18px}
+.info-body p{margin:0 0 10px}
+.info-body ul{margin:0 0 10px;padding-left:18px}
+.info-body li{margin-bottom:5px}
+.tip{background:#eef3f8;border-left:4px solid var(--navy);padding:9px 12px;border-radius:0 6px 6px 0;font-size:15px;color:#22384f;margin-top:8px}
+.prog{display:flex;gap:4px;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.prog i{width:12px;height:12px;border-radius:50%;background:#e3e8ee;display:block}
+.prog i.seen{background:var(--navy)}
+.prog span{margin-left:8px;font-size:14px;color:var(--muted)}
+
+/* ---------- how-to cards ---------- */
+.howto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card>button{width:100%;display:flex;gap:12px;align-items:center;background:none;border:0;text-align:left;padding:14px 16px}
+.card .n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--title);font-weight:700;flex:none}
+.card h3{font-size:17px;color:var(--ink)}
+.card .sub{display:block;font-size:14px;color:var(--muted);font-family:var(--body)}
+.card .chev{margin-left:auto;color:var(--muted);transition:transform .2s;font-size:18px}
+.card.open .chev{transform:rotate(180deg)}
+.card .cb{display:none;padding:0 16px 16px 58px}
+.card.open .cb{display:block}
+.card ol,.card ul{margin:0 0 8px;padding-left:20px}
+.card li{margin-bottom:6px}
+.kbd{font-family:Consolas,monospace;background:#eef1f4;border:1px solid #d5dbe1;border-radius:4px;padding:0 5px;font-size:14px}
+.user{font-family:Consolas,monospace;background:#eef3f8;color:var(--navy);padding:1px 6px;border-radius:4px;font-weight:700}
+
+/* ---------- context ---------- */
+.ctx{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.facts{background:var(--white);border:1px solid var(--line);border-radius:8px}
+.fact{padding:14px 18px;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:0}
+.fact p{margin:0}
+.aside{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.aside h3{font-size:17px;color:var(--navy);margin-bottom:8px}
+.aside ul{padding-left:18px;margin:0}
+.aside li{margin-bottom:6px}
+.callout{border-left:4px solid var(--red);background:var(--red-soft);padding:12px 14px;border-radius:0 6px 6px 0;margin-top:16px;color:#5c1b28}
+.callout b{display:block;color:#8e0d22}
+
+/* ---------- confirm ---------- */
+.confirm{max-width:820px}
+.checks{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:6px 18px}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks label:last-child{border-bottom:0}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--navy);flex:none}
+.checks small{display:block;color:var(--muted);font-size:14px}
+.ack{margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:11px 18px;font-weight:700}
+.btn:hover{background:var(--navy-deep)}
+.btn:disabled{background:#b9c4cf;cursor:not-allowed}
+.ack span{color:var(--muted);font-size:15px}
+.done{display:none;margin-top:14px;padding:14px 16px;border-radius:8px;background:var(--ok-soft);color:var(--ok)}
+.done.show{display:block}
+.done b{display:block;font-family:var(--title);font-size:17px}
+.forms{margin-top:26px;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.forms h3{font-size:18px;color:var(--navy);margin-bottom:6px}
+.forms .slot{border:2px dashed #b9c4cf;border-radius:6px;padding:28px;text-align:center;color:var(--muted);margin-top:10px}
+.forms iframe{width:100%;height:520px;border:0;margin-top:10px}
+
+@media (max-width:980px){
+  .explore,.ctx{grid-template-columns:1fr}
+  .howto{grid-template-columns:1fr}
+  .info{position:static}
+  .head,.page{padding-left:16px;padding-right:16px}
+  .tabs button{padding:10px 8px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="head-in">
+    <div class="crumb">Digital Skills Passport, Your Surface, apps and files</div>
+    <h1>Getting to know your Surface Pro</h1>
+    <div class="chips">
+      <span class="chip star">Term 1</span>
+      <span class="chip">Interactive guide</span>
+      <span class="chip">About 10 minutes</span>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="0"><span>1</span>Learn it</button>
+      <button role="tab" aria-selected="false" data-tab="1"><span>2</span>In our context</button>
+      <button role="tab" aria-selected="false" data-tab="2"><span>3</span>Confirm</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+<!-- ================= 1. LEARN IT ================= -->
+<section class="panel on" id="p0">
+  <p class="intro">Your Surface Pro 9 is your laptop, tablet and digital whiteboard in one. Select each numbered point to find out what it does, then work through the set-up guides below.</p>
+
+  <div class="explore">
+    <div class="stage">
+      <div class="viewbar">
+        <button id="vFront" aria-pressed="true">Front</button>
+        <button id="vBack" aria-pressed="false">Back and edges</button>
+        <small id="hint">Select a number</small>
+      </div>
+      <div id="svgHost"></div>
+    </div>
+    <aside class="info" aria-live="polite">
+      <div class="info-top"><small id="iSmall">Your Surface Pro</small><h3 id="iTitle">Select a number</h3></div>
+      <div class="info-body" id="iBody"><p>Each number marks a part of your Surface worth knowing about. Switch between the front and the back to see them all.</p></div>
+      <div class="prog" id="prog"></div>
+    </aside>
+  </div>
+
+  <h2 class="sec">Set-up guides</h2>
+  <p class="secsub">Open each guide for the steps.</p>
+  <div class="howto" id="howto"></div>
+  <p class="foot">Device details from Microsoft's Surface Pro 9 specifications. Pen details are for the Surface Pro Signature Keyboard with Slim Pen 2.</p>
+</section>
+
+<!-- ================= 2. IN OUR CONTEXT ================= -->
+<section class="panel" id="p1">
+  <p class="intro">How Surface devices work at Canterbury.</p>
+  <div class="ctx">
+    <div class="facts">
+      <div class="fact"><p><b>Staff use the Surface Pro 9.</b> So do students from Year 4 up, so the device in your hands is the same one your students use.</p></div>
+      <div class="fact"><p><b>Your Surface is already set up for you.</b> It arrives imaged, with the programs you need for teaching already installed.</p></div>
+      <div class="fact"><p><b>Need something else? Use Company Portal.</b> Company Portal is where staff and students download approved software. Type Company Portal into the search bar to open it.</p></div>
+      <div class="fact"><p><b>Sign in with your school account.</b> Your username is your school email address, such as <span class="user">j.jenkins@canterbury.qld.edu.au</span>. You choose your own password the first time you sign in.</p></div>
+      <div class="fact"><p><b>Your keyboard charges your pen.</b> Store your Surface Slim Pen 2 in the tray above the keys and it charges wirelessly. Pair it once and it connects automatically from then on.</p></div>
+    </div>
+    <div>
+      <div class="aside">
+        <h3>Your first day</h3>
+        <ul>
+          <li>Sign in and choose your password.</li>
+          <li>Find Company Portal in the search bar.</li>
+          <li>Pair your Surface Pen and store it in the keyboard tray.</li>
+          <li>Try the front and rear cameras.</li>
+          <li>Practise attaching and detaching the keyboard.</li>
+        </ul>
+      </div>
+      <div class="callout"><b>Choose a strong password</b>Your password protects your email, student information and school files. Don't share it, and don't write it on or near your device.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. CONFIRM ================= -->
+<section class="panel" id="p2">
+  <div class="confirm">
+    <p class="intro">No quiz for this module. Tick each item once you have done it, then confirm you have read about your device.</p>
+    <div class="checks" id="checks">
+      <label><input type="checkbox"><span>I have signed in with my school account and chosen my password.<small>Username format: j.jenkins@canterbury.qld.edu.au</small></span></label>
+      <label><input type="checkbox"><span>I can find and open Company Portal.<small>Type Company Portal into the search bar.</small></span></label>
+      <label><input type="checkbox"><span>My Surface Pen is paired and stored in the keyboard tray.<small>Settings, Bluetooth &amp; devices, Add device.</small></span></label>
+      <label><input type="checkbox"><span>I know where the front and rear cameras are.<small>Switch between them in the Camera app.</small></span></label>
+      <label><input type="checkbox"><span>I can attach and detach my keyboard.<small>It connects magnetically along the bottom edge.</small></span></label>
+    </div>
+    <div class="ack">
+      <button class="btn" id="ackBtn" disabled>Yes, I have read about my device</button>
+      <span id="ackNote">Tick all five items first.</span>
+    </div>
+    <div class="done" id="done" role="status"><b>Thanks. Ready to record.</b>Complete the form below to add this module to your passport.</div>
+    <div class="forms">
+      <h3>Record that you've read this module</h3>
+      <p style="margin:0;color:var(--muted)">This Microsoft Form uses your school login, so your name is recorded automatically.</p>
+      <div id="formSlot"></div>
+    </div>
+    <p class="foot">Draft for review. Content owner and annual review date to be confirmed.</p>
+  </div>
+</section>
+</main>
+
+<script>
+/* =========================================================
+   MODULE CONTENT: EDIT HERE
+   Paste the Microsoft Forms embed link between the quotes.
+   ========================================================= */
+const FORMS_URL = "";
+
+const PARTS = {
+ front:[
+  {x:450,y:62, t:'Front cameras', s:'Top edge of the screen',
+   b:'<p>A 1080p front camera for Teams calls and video, beside a Windows Hello face camera.</p><ul><li>Teams and the Camera app use this camera automatically.</li><li>A small light shows when the camera is on.</li></ul>'},
+  {x:300,y:220, t:'Touchscreen', s:'13-inch PixelSense display',
+   b:'<p>The screen responds to your finger and your Surface Pen.</p><ul><li>Tap, scroll and pinch to zoom, like a phone.</li><li>Write and draw straight onto the screen with your pen, for example in OneNote.</li></ul>'},
+  {x:180,y:500, t:'Detachable keyboard', s:'Connects along the bottom edge',
+   b:'<p>The keyboard clicks on with magnets and pulls straight off.</p><ul><li>Fold it behind the screen to use the Surface as a tablet. The keys switch off when folded back.</li><li>Tilt it up for a more comfortable typing angle.</li></ul><div class="tip">The tray above the keys stores your Surface Slim Pen 2 and charges it.</div>'},
+  {x:625,y:463, t:'Surface Slim Pen 2', s:'Stored and charged in the keyboard tray',
+   b:'<p>Keep it in the tray above the keys. It charges there wirelessly, so it is ready when you lift it out.</p><ul><li><b>Top button:</b> hold for 5 to 7 seconds to pair. Click it to open a shortcut.</li><li><b>Side button:</b> hold and tap for a right-click.</li><li><b>Eraser:</b> turn the pen over and rub out.</li></ul><div class="tip">See the guide below: Pair your Surface Pen.</div>'}
+ ],
+ back:[
+  {x:492,y:95, t:'Rear camera', s:'Back of the device, top centre',
+   b:'<p>A 10 MP autofocus camera that records up to 4K video.</p><ul><li>Photograph whiteboards, student work and experiments.</li><li>Show objects on your classroom screen as a document camera.</li></ul><div class="tip">In the Camera app, select the switch camera button to change between front and rear.</div>'},
+  {x:450,y:300, t:'Kickstand', s:'Built into the back',
+   b:'<p>Pull out the kickstand to stand your Surface on a desk.</p><ul><li>It adjusts to almost any angle.</li><li>Push it right back for a low angle that suits writing with the pen.</li></ul>'},
+  {x:675,y:42, t:'Power and volume buttons', s:'Top edge, left side as you face the screen',
+   b:'<ul><li><b>Power:</b> press to sleep or wake your Surface.</li><li><b>Volume:</b> the rocker beside it turns volume up and down.</li></ul><div class="tip">If your Surface stops responding, hold the power button for about 20 seconds to restart it.</div>'},
+  {x:822,y:171, t:'USB-C ports (2)', s:'Left edge as you face the screen',
+   b:'<p>Two USB-C ports with Thunderbolt 4.</p><ul><li>Charge your Surface with a USB-C charger.</li><li>Connect a monitor, adaptor, USB drive or other accessories.</li></ul>'},
+  {x:80,y:260, t:'Surface Connect port', s:'Right edge as you face the screen',
+   b:'<p>The magnetic charging port for the Surface charger and Surface docks.</p><ul><li>The light on the connector shows when it is charging.</li><li>Battery life is up to 15.5 hours of typical use, depending on settings and use.</li></ul>'}
+ ]
+};
+
+function frontSVG(){
+  return `<svg viewBox="0 0 900 540" role="img" aria-label="Front of Surface Pro with keyboard and pen in the pen tray">
+   <rect x="120" y="40" width="660" height="400" rx="22" fill="#1d2329"/>
+   <rect x="140" y="62" width="620" height="356" rx="6" fill="#2f5d8a"/>
+   <rect x="140" y="62" width="620" height="356" rx="6" fill="url(#g1)"/>
+   <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f86bd" stop-opacity=".9"/><stop offset="1" stop-color="#0c2f55" stop-opacity=".95"/></linearGradient></defs>
+   <circle cx="450" cy="51" r="4" fill="#556"/><circle cx="436" cy="51" r="2.5" fill="#445"/>
+   <path d="M210 330 q60 -70 120 -10 t120 -30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+   <rect x="128" y="442" width="644" height="88" rx="10" fill="#c9ced4"/>
+   <rect x="128" y="442" width="644" height="10" rx="4" fill="#9aa2ab"/>
+   <rect x="300" y="456" width="300" height="14" rx="7" fill="#aab1b9"/>
+   <rect x="318" y="458" width="250" height="10" rx="5" fill="#2a3138"/><path d="M568 458 l16 5 l-16 5z" fill="#2a3138"/><rect x="318" y="458" width="18" height="10" rx="5" fill="#3f4851"/>
+   ${[0,1,2].map(r=>Array.from({length:13},(_,i)=>`<rect x="${158+i*45}" y="${478+r*15}" width="38" height="11" rx="2" fill="#e9ecef"/>`).join('')).join('')}
+  </svg>`;
+}
+function backSVG(){
+  return `<svg viewBox="0 0 900 520" role="img" aria-label="Back and edges of Surface Pro">
+   <rect x="110" y="50" width="680" height="420" rx="22" fill="#b8bec5"/>
+   <path d="M110 270 h680 v178 a22 22 0 0 1 -22 22 h-636 a22 22 0 0 1 -22 -22z" fill="#a3aab2"/>
+   <line x1="110" y1="270" x2="790" y2="270" stroke="#8b939c" stroke-width="2"/>
+   <circle cx="450" cy="95" r="16" fill="#2b3036"/><circle cx="450" cy="95" r="8" fill="#4b5560"/><circle cx="420" cy="95" r="5" fill="#ddd"/>
+   <rect x="380" y="175" width="140" height="40" rx="6" fill="#c6ccd2"/><text x="450" y="201" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" fill="#8b939c">Microsoft</text>
+   <rect x="695" y="42" width="40" height="8" rx="3" fill="#6d757e"/><rect x="615" y="42" width="60" height="8" rx="3" fill="#6d757e"/>
+   <rect x="790" y="140" width="7" height="22" rx="2" fill="#4c535b"/><rect x="790" y="180" width="7" height="22" rx="2" fill="#4c535b"/>
+   <rect x="102" y="236" width="8" height="48" rx="3" fill="#4c535b"/>
+   <text x="450" y="500" text-anchor="middle" font-family="Segoe UI,Arial" font-size="14" fill="#5a6774">Seen from the back, so the left and right edges are swapped</text>
+  </svg>`;
+}
+
+let view='front', current=null; const seen=new Set();
+const host=document.getElementById('svgHost');
+function render(){
+  const base = view==='front'?frontSVG():backSVG();
+  const dots = PARTS[view].map((p,i)=>{const k=view+i;return `<g class="hs${seen.has(k)?' seen':''}${current===k?' on':''}" data-k="${k}" tabindex="0" role="button" aria-label="${p.t}">
+    <circle class="ring" cx="${p.x}" cy="${p.y}" r="14"/><circle class="dot" cx="${p.x}" cy="${p.y}" r="14"/>
+    <text x="${p.x}" y="${p.y+5}" text-anchor="middle">${i+1}</text></g>`;}).join('');
+  host.innerHTML = base.replace('</svg>', dots+'</svg>');
+  host.querySelectorAll('.hs').forEach(g=>{
+    g.onclick=()=>pick(g.dataset.k);
+    g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.k);}};
+  });
+  const total=PARTS.front.length+PARTS.back.length;
+  document.getElementById('prog').innerHTML = [...PARTS.front.map((_,i)=>'front'+i),...PARTS.back.map((_,i)=>'back'+i)]
+    .map(k=>`<i class="${seen.has(k)?'seen':''}"></i>`).join('')+`<span>${seen.size} of ${total} explored</span>`;
+}
+function pick(k){
+  const v=k.startsWith('front')?'front':'back', i=+k.replace(v,'');
+  const p=PARTS[v][i]; current=k; seen.add(k);
+  document.getElementById('iSmall').textContent=p.s;
+  document.getElementById('iTitle').textContent=p.t;
+  document.getElementById('iBody').innerHTML=p.b;
+  const total=PARTS.front.length+PARTS.back.length;
+  document.getElementById('hint').textContent = seen.size===total ? 'All parts explored' : (view==='front' && PARTS.front.every((_,j)=>seen.has('front'+j)) ? 'Now try Back and edges' : 'Select a number');
+  render();
+}
+function setView(v){
+  view=v; document.getElementById('vFront').setAttribute('aria-pressed',v==='front');
+  document.getElementById('vBack').setAttribute('aria-pressed',v==='back'); render();
+}
+document.getElementById('vFront').onclick=()=>setView('front');
+document.getElementById('vBack').onclick=()=>setView('back');
+
+/* ---------- set-up guides ---------- */
+const GUIDES = [
+ {t:'Sign in for the first time', s:'Your school account and password',
+  b:`<ol><li>Open the keyboard or press the power button to wake your Surface.</li>
+   <li>Enter your username. It is your school email address, for example <span class="user">j.jenkins@canterbury.qld.edu.au</span></li>
+   <li>Follow the prompts to choose your own password.</li>
+   <li>Wait while your Surface finishes setting up. Your programs are already installed.</li></ol>`},
+ {t:'Get more software', s:'Company Portal',
+  b:`<p>Your Surface arrives with the programs you need. For anything else, use Company Portal.</p>
+   <ol><li>Select the search bar on the taskbar.</li><li>Type <b>Company Portal</b> and open it.</li>
+   <li>Browse or search for the program you need.</li><li>Select it, then select <b>Install</b>.</li></ol>`},
+ {t:'Pair your Surface Pen', s:'Once only, then it connects automatically',
+  b:`<ol><li>Select <b>Start</b>, then <b>Settings</b>, then <b>Bluetooth &amp; devices</b>.</li>
+   <li>Select <b>Add device</b>, then <b>Bluetooth</b>.</li>
+   <li>Hold the top button of the pen for 5 to 7 seconds, until the light flashes white. If it doesn't light up, charge it in the keyboard tray first.</li>
+   <li>Select your pen in the list.</li></ol>
+   <p>Change what the top button does in <b>Settings</b>, <b>Bluetooth &amp; devices</b>, <b>Pen &amp; Windows Ink</b>.</p>`},
+ {t:'Attach and detach the keyboard', s:'Laptop, tablet or presenting',
+  b:`<ul><li><b>Attach:</b> bring the keyboard edge close to the bottom of the screen. Magnets click it into place.</li>
+   <li><b>Detach:</b> pull it straight off.</li>
+   <li><b>Tablet:</b> fold it behind the screen. The keys switch off.</li>
+   <li><b>Writing:</b> detach it, or fold it back, and lay the Surface on the kickstand at a low angle.</li></ul>`},
+ {t:'Use the cameras', s:'Front for calls, rear for capture',
+  b:`<ol><li>Type <b>Camera</b> into the search bar and open the Camera app.</li>
+   <li>Select the switch camera button to change between the front and rear cameras.</li>
+   <li>Use the rear camera to photograph a whiteboard, student work or an experiment.</li></ol>
+   <p>Teams uses the front camera for calls and meetings.</p>`},
+ {t:'Charge and care', s:'Keep it ready for every lesson',
+  b:`<ul><li>Charge through the Surface Connect port on the right edge, or either USB-C port on the left edge.</li>
+   <li>Keep your pen in the keyboard tray so it stays charged.</li>
+   <li>Charge overnight so it lasts the school day.</li>
+   <li>Carry it with the keyboard closed over the screen.</li>
+   <li>Clean the screen with a soft, dry microfibre cloth.</li></ul>`}
+];
+document.getElementById('howto').innerHTML = GUIDES.map((g,i)=>`<div class="card"><button aria-expanded="false"><span class="n">${i+1}</span><span><h3>${g.t}</h3><span class="sub">${g.s}</span></span><span class="chev">⌄</span></button><div class="cb">${g.b}</div></div>`).join('');
+document.querySelectorAll('.card>button').forEach(b=>b.onclick=()=>{const c=b.parentElement;c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'));});
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.tab));
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- confirm ---------- */
+const boxes=[...document.querySelectorAll('#checks input')], ackBtn=document.getElementById('ackBtn');
+boxes.forEach(b=>b.onchange=()=>{
+  const n=boxes.filter(x=>x.checked).length;
+  ackBtn.disabled = n<boxes.length;
+  document.getElementById('ackNote').textContent = n<boxes.length ? `${n} of ${boxes.length} ticked.` : 'All done.';
+});
+ackBtn.onclick=()=>{document.getElementById('done').classList.add('show');ackBtn.disabled=true;ackBtn.textContent='Confirmed';document.getElementById('formSlot').scrollIntoView({behavior:'smooth',block:'center'});};
+document.getElementById('formSlot').innerHTML = FORMS_URL
+  ? `<iframe src="${FORMS_URL}" title="Getting to know your Surface Pro confirmation" allowfullscreen></iframe>`
+  : `<div class="slot">Microsoft Forms confirmation goes here.<br>Paste the embed link into FORMS_URL at the top of the script.</div>`;
+
+render();
+</script>
+</body>
+</html>

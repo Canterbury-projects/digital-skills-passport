@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting up your class page | Digital Skills Passport</title>
+<style>
+:root{
+  --navy:#003461; --navy-deep:#00213f; --red:#C3122F; --red-soft:#fbe9ec;
+  --paper:#f2f4f7; --white:#fff; --ink:#15212d; --muted:#5a6774; --line:#dbe1e8;
+  --ok:#2e6b39; --ok-soft:#e8f3ea;
+  --title:"Arial Nova","Arial",sans-serif;
+  --body:"Calibri","Carlito","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);font-size:16px;line-height:1.5;color:var(--ink);background:var(--paper)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--title);letter-spacing:-.01em;margin:0}
+
+.head{background:var(--navy);color:#fff;padding:22px 32px 0}
+.head-in{max-width:1240px;margin:0 auto}
+.crumb{font-size:14px;color:#a9c3dc}
+.head h1{font-size:30px;font-weight:700;margin:4px 0 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{font-size:13px;padding:3px 10px;border-radius:4px;background:rgba(255,255,255,.12);color:#e3edf6}
+.chip.star{background:#fff;color:var(--navy);font-weight:700}
+.tabs{display:flex;gap:4px}
+.tabs button{background:none;border:0;color:#b9cfe3;padding:12px 16px 13px;font-weight:700;border-bottom:4px solid transparent}
+.tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--red)}
+.tabs button span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.15);font-size:12px;margin-right:6px}
+.tabs button[aria-selected="true"] span{background:var(--red)}
+.page{max-width:1240px;margin:0 auto;padding:26px 32px 60px}
+.panel{display:none}.panel.on{display:block}
+.intro{max-width:72ch;margin:0 0 18px;color:var(--muted)}
+.foot{margin-top:14px;font-size:13.5px;color:var(--muted)}
+
+/* layout */
+.learn{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+
+/* ---------- mock MyCC ---------- */
+.mockwrap{overflow-x:auto;border-radius:8px;border:1px solid var(--line);background:#e6e8eb}
+.mock{min-width:760px;min-height:620px;font-family:"Segoe UI",Arial,sans-serif;font-size:11px;color:#333;position:relative}
+.m-nav{background:#0b2f5c;color:#fff;display:flex;align-items:center;gap:2px;padding:6px 10px}
+.m-logo{width:34px;height:34px;border-radius:50%;border:2px solid #c41230;display:grid;place-items:center;font-weight:700;font-size:11px;margin-right:6px}
+.m-nav .it{padding:4px 7px;text-align:center;font-size:10px;color:#dce7f3;border:0;background:none;font-family:inherit}
+.m-nav .it i{display:block;width:14px;height:12px;margin:0 auto 3px;border:1.5px solid #9fb9d6;border-radius:2px}
+.m-nav .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.m-face{width:30px;height:30px;background:#7b8ea5;border-radius:3px}
+.m-bell{background:#d9424e;color:#fff;font-size:10px;padding:8px 9px;font-weight:700}
+.m-body{padding:14px 16px 20px}
+.m-title{font-size:19px;color:#333;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.m-title .tools{margin-left:auto;display:flex;align-items:center;gap:12px}
+.lock{width:52px;height:24px;border-radius:3px;background:#9aa7b5;position:relative;border:0;padding:0}
+.lock::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:2px;transition:left .2s}
+.lock span{position:absolute;right:7px;top:3px;color:#fff;font-size:12px}
+.lock.on{background:#0b2f5c}
+.lock.on::after{left:31px}
+.lock.on span{right:auto;left:8px}
+.ibtn{border:0;background:none;color:#0b2f5c;font-size:18px;line-height:1;padding:2px 4px;font-family:inherit}
+.comp{background:#fff;margin-bottom:12px}
+.comp-h{background:#0b2f5c;color:#fff;padding:7px 10px;font-size:12.5px;display:flex;justify-content:space-between}
+.comp-h small{display:block;font-size:10px;color:#c9d6e4}
+.comp-b{padding:10px}
+.empty{background:#dcdcdc;color:#888;font-style:italic;text-align:center;padding:16px 10px;font-size:11px}
+.empty .ck{display:block;width:26px;height:26px;border:2.5px solid #999;border-radius:50%;margin:0 auto 6px;line-height:21px;font-style:normal;font-weight:700}
+.lnk{color:#1f5ea8;font-weight:700;font-size:10.5px;border:0;background:none;padding:2px 4px;font-family:inherit;text-transform:uppercase}
+.inl{color:#1f5ea8;font-style:italic;border:0;background:none;padding:0;font-family:inherit;font-size:11px;text-decoration:none}
+.acts{display:flex;justify-content:flex-end;gap:8px;padding:6px 10px 8px}
+.banner{height:90px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;text-align:center;line-height:1}
+.banner i{display:block;font-family:Georgia,serif;font-weight:400;font-size:22px;opacity:.8}
+.m-cols{display:grid;grid-template-columns:1.7fr 1fr;gap:12px}
+.post{display:flex;gap:8px}
+.post .th{width:30px;height:30px;background:#c9d8ea;flex:none}
+.post b{color:#173d6e;font-weight:400;font-size:12px;display:block}
+.post small{color:#999;font-style:italic;font-size:9.5px}
+.post p{margin:6px 0 0;font-size:11px}
+.unit{padding:4px 0}
+.unit h5{margin:0;font-size:12px;color:#173d6e;font-weight:400}
+.unit small{color:#6aa84f;font-size:9.5px}
+.task{display:flex;gap:6px;align-items:center;padding:4px 0 4px 14px;font-size:10.5px;color:#1f5ea8}
+.task em{display:block;color:#999;font-size:9.5px}
+.linkrow{padding:5px 0;border-bottom:1px solid #eee;color:#1f5ea8;font-size:12px}
+.teacher{display:flex;gap:8px;align-items:center}
+.teacher .ph,.av{width:28px;height:32px;background:#b9c4d0;flex:none}
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cl-grid div{display:flex;gap:6px;align-items:center;color:#999;font-size:10px}
+.cl-grid span{display:block;height:8px;width:60px;background:#e1e5ea;border-radius:2px}
+.cl-grid span.av{width:22px;height:26px;background:#b9c4d0;border-radius:0}
+.extra{border:2px dashed transparent}
+.classes h2{font-family:"Segoe UI",Arial,sans-serif;font-weight:400;font-size:20px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
+.term{font-size:11px;background:#fff;border:1px solid #ccc;padding:5px 10px;font-weight:400}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ccard{background:#fff;border:0;padding:0;text-align:left;font-family:inherit;cursor:pointer}
+.ccard .top{height:84px;background:#d5d8dc;display:grid;place-items:center;color:#9aa1a9;font-size:10px;font-style:italic}
+.ccard .nm{padding:8px 10px 10px;color:#173d6e;font-size:12.5px}
+.ccard .nm small{display:block;color:#999;font-style:italic;font-size:10px}
+.home h2{font-family:"Segoe UI",Arial,sans-serif;font-weight:400;font-size:18px;margin:0 0 12px}
+.ghost{background:#d9dce0;height:70px;margin-bottom:10px}
+.ghost.s{height:140px}
+
+/* overlay inside mock */
+.ov{position:absolute;inset:0;background:rgba(10,25,45,.45);display:grid;place-items:center;z-index:5}
+.ovbox{background:#fff;width:420px;max-width:92%;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.ovbox .comp-h{font-size:13px}
+.ovbox .comp-b{padding:12px}
+.field{border:1px solid #ccc;padding:6px 8px;margin:4px 0 10px;font-size:11px;color:#333;background:#fafafa}
+.field.area{min-height:70px;line-height:1.45}
+.lab{font-size:10px;color:#777;text-transform:uppercase}
+.mbtn{background:#0b2f5c;color:#fff;border:0;padding:6px 14px;font-size:11px;font-family:inherit}
+.mbtn.alt{background:#fff;color:#0b2f5c;border:1px solid #0b2f5c}
+.opt-row{display:block;width:100%;text-align:left;border:1px solid #dde2e8;background:#fff;padding:7px 10px;margin-bottom:6px;font-family:inherit;font-size:11.5px;color:#173d6e}
+.opt-row:hover{background:#f2f6fa}
+.opt-row small{display:block;color:#888;font-size:10px}
+.bpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bpick button{border:0;padding:0;height:62px;color:#fff;font-weight:800;font-size:11px;font-family:inherit;line-height:1}
+.bpick i{display:block;font-family:Georgia,serif;font-weight:400;font-size:13px;opacity:.85}
+.ctabs{display:flex;gap:10px;font-size:10.5px;color:#777;border-bottom:1px solid #eee;padding-bottom:6px;margin-bottom:8px}
+.ctabs b{color:#1f5ea8}
+.chk{display:flex;gap:6px;align-items:center;font-size:11px;padding:3px 0}
+.note{font-size:10.5px;background:#fff6db;border-left:3px solid #e0b100;padding:6px 8px;margin:6px 0 10px;color:#5b4a00}
+
+/* targets */
+[data-act]{cursor:pointer}
+.pulse{outline:3px solid var(--red)!important;outline-offset:2px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{outline-color:rgba(195,18,47,.25)}}
+.flash{animation:flash 1s}
+@keyframes flash{0%{box-shadow:0 0 0 4px var(--ok)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* side panel */
+.side{background:var(--white);border:1px solid var(--line);border-radius:8px;position:sticky;top:16px;overflow:hidden}
+.side-top{background:var(--navy);color:#fff;padding:14px 18px}
+.side-top small{color:#a9c3dc;font-size:13px}
+.side-top h3{font-size:18px;margin-top:2px}
+.side-body{padding:14px 18px}
+.do{font-family:var(--title);font-size:18px;line-height:1.3;color:var(--navy);margin:0 0 8px}
+.why{color:var(--muted);font-size:15px;margin:0 0 10px}
+.fb{padding:9px 12px;border-radius:6px;margin:8px 0;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-soft);color:var(--ok)}
+.fb.bad{background:var(--red-soft);color:#7a0f22}
+.steps{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
+.steps li i{width:22px;height:22px;border-radius:50%;background:#e3e8ee;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;flex:none}
+.steps li.now{color:var(--ink);font-weight:700}
+.steps li.now i{background:var(--red);color:#fff}
+.steps li.done i{background:var(--navy);color:#fff}
+.side-nav{display:flex;justify-content:space-between;padding:12px 18px;border-top:1px solid var(--line)}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:9px 16px;font-weight:700}
+.btn:hover{background:var(--navy-deep)}
+.btn.ghost{background:none;color:var(--navy);box-shadow:inset 0 0 0 1.5px #b9c4cf}
+.btn.ghost:hover{background:#eef2f6}
+
+/* context */
+.ctx{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.facts{background:var(--white);border:1px solid var(--line);border-radius:8px}
+.fact{padding:14px 18px;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:0}
+.fact p{margin:0}
+.aside{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.aside h3{font-size:17px;color:var(--navy);margin-bottom:8px}
+.aside ul{padding-left:18px;margin:0}
+.aside li{margin-bottom:6px}
+.callout{border-left:4px solid var(--red);background:var(--red-soft);padding:12px 14px;border-radius:0 6px 6px 0;margin-top:16px;color:#5c1b28}
+.callout b{display:block;color:#8e0d22}
+
+/* quiz */
+.quiz{max-width:820px}
+.qmeta{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:15px;margin-bottom:14px}
+.qmeta b{color:var(--ink)}
+.q{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:12px}
+.qt{font-weight:700;margin-bottom:10px;display:flex;gap:10px}
+.qt i{font-style:normal;color:var(--red);font-family:var(--title)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:6px;cursor:pointer}
+.opt:hover{background:var(--paper)}
+.opt input{margin-top:5px;accent-color:var(--navy)}
+.q.done .opt{cursor:default}
+.q.done .opt.right{background:var(--ok-soft)}
+.q.done .opt.wrong{background:var(--red-soft)}
+.qwhy{display:none;margin-top:8px;font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.q.done .qwhy{display:block}
+.result{display:none;padding:14px 16px;border-radius:8px;margin:6px 0 14px}
+.result.show{display:block}
+.result.pass{background:var(--ok-soft);color:var(--ok)}
+.result.fail{background:var(--red-soft);color:#7a0f22}
+.result b{display:block;font-family:var(--title);font-size:17px}
+.forms{margin-top:26px;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.forms h3{font-size:18px;color:var(--navy);margin-bottom:6px}
+.forms .slot{border:2px dashed #b9c4cf;border-radius:6px;padding:28px;text-align:center;color:var(--muted);margin-top:10px}
+.forms iframe{width:100%;height:640px;border:0;margin-top:10px}
+
+@media (max-width:980px){
+  .learn,.ctx{grid-template-columns:1fr}
+  .side{position:static}
+  .head,.page{padding-left:16px;padding-right:16px}
+  .tabs button{padding:10px 8px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="head-in">
+    <div class="crumb">Digital Skills Passport, Week 1 essentials</div>
+    <h1>Setting up your class page</h1>
+    <div class="chips">
+      <span class="chip star">★ Week 1</span>
+      <span class="chip">Interactive guide</span>
+      <span class="chip">About 10 minutes</span>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="0"><span>1</span>Learn it</button>
+      <button role="tab" aria-selected="false" data-tab="1"><span>2</span>In our context</button>
+      <button role="tab" aria-selected="false" data-tab="2"><span>3</span>Check your skills</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+<!-- ================= 1. LEARN IT ================= -->
+<section class="panel on" id="p0">
+  <p class="intro">At the start of the year (or semester, for semester subjects) each of your classes has a plain template page in MyCC. Practise setting one up here. Follow the steps on the right and click in the page as you would in MyCC.</p>
+  <div class="learn">
+    <div>
+      <div class="mockwrap"><div class="mock" id="mock"></div></div>
+      <p class="foot">Practice copy of a MyCC class page. Names and content are placeholders, and nothing here changes your real page.</p>
+    </div>
+    <aside class="side" id="side" aria-live="polite"></aside>
+  </div>
+</section>
+
+<!-- ================= 2. IN OUR CONTEXT ================= -->
+<section class="panel" id="p1">
+  <p class="intro">What Canterbury expects on every class page.</p>
+  <div class="ctx">
+    <div class="facts">
+      <div class="fact"><p><b>Your class pages are under Classes in the top menu.</b> At the start of the year, or the start of the semester for semester subjects, each class has a plain template page ready for you to set up.</p></div>
+      <div class="fact"><p><b>Every class page needs four things:</b> a class banner, a welcome message in Class News, the current unit in Course Outline, and useful links.</p></div>
+      <div class="fact"><p><b>Class News reaches students in two places.</b> Anything you post in Class News also shows on your students' main MyCC news feed.</p></div>
+      <div class="fact"><p><b>Import only the current unit.</b> In Course Outline, select Import a course and search for your course. Check with your Head of Faculty or year group team which tasks, if any, to import at the start.</p></div>
+      <div class="fact"><p><b>You can add other components with +</b> if they are useful to you. Place them below the original template components, so every class page has the same look.</p></div>
+    </div>
+    <div>
+      <div class="aside">
+        <h3>Before your first lesson</h3>
+        <ul>
+          <li>Banner added.</li>
+          <li>Welcome message posted in Class News.</li>
+          <li>Current unit imported, with only the agreed tasks.</li>
+          <li>Useful links added.</li>
+          <li>Any extra components sit below the template ones.</li>
+        </ul>
+      </div>
+      <div class="callout"><b>Students see your news straight away</b>Class News posts appear on your students' main MyCC feed as soon as you post them. Read your message through before you select Post.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. CHECK YOUR SKILLS ================= -->
+<section class="panel" id="p2">
+  <div class="quiz">
+    <p class="intro">Practice first. You get instant feedback here, and nothing is recorded. When you're ready, record your result in the form below.</p>
+    <div class="qmeta"><span><b>5</b> scenario questions</span><span><b>4</b> correct to pass</span><span>Unlimited attempts</span></div>
+    <div class="result" id="result" role="status"></div>
+    <div id="qs"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="markBtn">Check my answers</button>
+      <button class="btn ghost" id="resetBtn" hidden>Try again</button>
+    </div>
+    <div class="forms">
+      <h3>Record your result</h3>
+      <p style="margin:0;color:var(--muted)">This Microsoft Form uses your school login, so your name is recorded automatically.</p>
+      <div id="formSlot"></div>
+    </div>
+    <p class="foot">Draft for review. Content owner and annual review date to be confirmed.</p>
+  </div>
+</section>
+</main>
+
+<script>
+/* =========================================================
+   MODULE CONTENT: EDIT HERE
+   Paste the Microsoft Forms embed link between the quotes.
+   ========================================================= */
+const FORMS_URL = "";
+
+const STEPS = [
+ {t:'Open your class page', acts:[
+   {a:'nav-classes', say:'Select Classes in the top menu.', why:'Classes lists every class you teach this term.'},
+   {a:'open-class', say:'Open 9 Science 2 2027.', why:'A class that hasn\'t been set up has no banner yet.'}]},
+ {t:'Unlock the page', acts:[
+   {a:'unlock', say:'Select the padlock switch at the top right.', why:'The page is locked so nothing changes by accident. Unlock it to edit.'}]},
+ {t:'Add your class banner', acts:[
+   {a:'add-tile', say:'In the Tiles section, select ADD TILE.', why:'The banner tells students at a glance which class they are in.'},
+   {a:'pick-sci', say:'Choose the banner for your subject: Year 9 Science.', why:'Each faculty has its own colour, so pages look consistent.'}]},
+ {t:'Write a welcome message', acts:[
+   {a:'create-news', say:'In Class News, select CREATE NEWS.', why:'Introduce yourself and tell students what to bring and expect.'},
+   {a:'post-news', say:'Read the message through, then select Post.', why:'Class News posts also show on your students\' main MyCC news feed.'}]},
+ {t:'Import your current unit', acts:[
+   {a:'import-course', say:'In Course Outline, select Import a course.', why:'Course Outline holds the units and tasks students work through.'},
+   {a:'pick-course', say:'Search results are showing. Choose Science - Year 9.', why:'Search for your course by subject and year level.'},
+   {a:'unit-current', say:'Choose the unit you are teaching now.', why:'Import units as you reach them, not all at once.'},
+   {a:'import-unit', say:'Tick only the tasks your faculty or year team has agreed, then select Import.', why:'Check with your Head of Faculty or year group team which tasks, if any, to import at the start.'}]},
+ {t:'Add useful links', acts:[
+   {a:'add-link', say:'In Useful class Links, select ADD LINK.', why:'Put the sites your class uses most where students can find them.'},
+   {a:'save-link', say:'Check the name and web address, then select Save.', why:'Give each link a clear name students will recognise.'}]},
+ {t:'Add other components (optional)', acts:[
+   {a:'add-comp', say:'Select + at the top of the page.', why:'You can add components if they are useful to you.'},
+   {a:'pick-comp', say:'Choose Image Gallery from the Multimedia tab.', why:'There are components for information, collaboration, learning, multimedia, resources and feeds.'},
+   {a:'place-below', say:'Choose where it goes.', why:'Extra components go below the template ones, so every class page has the same look.'}]}
+];
+
+const WRONG = {
+  'open-other':'For this practice, open 9 Science 2 2027.',
+  'pick-other':'That banner is for another subject. Choose the one that matches your class.',
+  'pick-course-wrong':'That\'s a different course. Choose Science - Year 9.',
+  'unit-wrong':'That isn\'t the unit you are teaching now. Import units as you reach them.',
+  'place-above':'Extra components go below the template components, so every class page looks the same. Try again.',
+  'comp-other':'Any component works on a real page. For this practice, choose Image Gallery.'
+};
+
+const S = {step:0, sub:0, view:'home', unlocked:false, banner:false, news:false, unit:false, tasks:0, link:false, extra:false, ov:null, show:false, done:false};
+const mock = document.getElementById('mock'), side = document.getElementById('side');
+let fbMsg = '', fbType = '';
+
+function nav(){
+  const items=['News','Calendar','Timetable','Staff Kiosk','TrackOne','Classes','Assessments','Microsoft 365','Groups','Courses','Resources'];
+  return `<div class="m-nav"><div class="m-logo">MyCC</div>${items.map(n=>`<button class="it"${n==='Classes'?' data-act="nav-classes"':''}><i></i>${n}</button>`).join('')}
+    <div class="right"><span class="m-face"></span><span class="m-bell">🔔 3</span></div></div>`;
+}
+
+function viewHome(){
+  return `<div class="m-body home"><h2>Good Morning, <b>New Teacher</b>, Welcome to MyCC</h2>
+    <div class="ghost"></div><div class="m-cols"><div><div class="ghost s"></div><div class="ghost"></div></div><div><div class="ghost s"></div></div></div></div>`;
+}
+
+function viewClasses(){
+  const card=(n,c,act)=>`<button class="ccard" data-act="${act}"><div class="top">No banner yet</div><div class="nm">${n}<small>${c}</small></div></button>`;
+  return `<div class="m-body classes"><h2>My Classes <span class="term">Term 1 2027 ▾</span></h2>
+    <div class="cgrid">${card('8 Science 3 2027','-SCI08-3','open-other')}${card('9 Science 2 2027','-SCI09-2','open-class')}${card('Senior Biology 62 2027','-BIOSR-62','open-other')}</div></div>`;
+}
+
+function viewPage(){
+  const tiles = S.banner
+    ? `<div class="banner" style="background:#a9bb2c"><span><i>Year 9</i>Science</span></div>`
+    : `<div class="empty">No tiles yet</div>`;
+  const news = S.news
+    ? `<div class="post"><span class="th"></span><div><b>Welcome to 9 Science</b><small>By New Teacher, just now in Senior School</small>
+       <p>Welcome to Year 9 Science! This term we start with Chemistry. Please bring your laptop, charged, and your exercise book to every lesson.</p></div></div>`
+    : `<div class="empty">There is no news for this class yet.</div>`;
+  const course = S.unit
+    ? `<div class="unit"><h5>⌃ Chemistry</h5><small>This unit is open</small>
+       ${S.tasks? `<div class="task">▣ <span>Homework - Atoms, elements and compounds<em>Due date to be set</em></span></div>`:''}
+       ${S.tasks>1? `<div class="task">▣ <span>Assessment 1 - Chemistry Exam<em>Due date to be set</em></span></div>`:''}
+       ${S.tasks===0? `<div class="task" style="color:#999">No tasks imported yet</div>`:''}</div>`
+    : `<div class="empty"><span class="ck">✓</span><button class="inl" data-act="import-course">Import a course</button> to your class page to make tasks, due work, quizzes, projects and lesson plans available for your students to complete.</div>`;
+  const links = S.link ? `<div class="linkrow">Periodic table</div>` : `<div class="empty" style="padding:10px">No links yet</div>`;
+  const extra = S.extra ? `<div class="comp flash"><div class="comp-h">Image Gallery<span>⌃</span></div><div class="comp-b"><div class="empty">Select an image or drag and drop multiple onto this component</div></div></div>` : '';
+  return `<div class="m-body">
+    <div class="m-title">9 Science 2 2027 (-SCI09-2)
+      <span class="tools"><button class="lock${S.unlocked?' on':''}" data-act="unlock" aria-label="Lock or unlock page"><span>🔒</span></button>
+      <button class="ibtn" data-act="add-comp" aria-label="Add component">+</button><span class="ibtn">⚙</span><span class="ibtn">⋮</span></span></div>
+    <div class="comp"><div class="comp-h">Tiles<span>⌃</span></div>${tiles}<div class="acts"><button class="lnk" data-act="add-tile">Add tile</button><button class="lnk">Modify</button></div></div>
+    <div class="m-cols">
+      <div>
+        <div class="comp"><div class="comp-h">Class News<span>⌃</span></div><div class="comp-b">${news}</div>
+          <div class="acts"><button class="lnk">RSS</button><button class="lnk" data-act="create-news">Create news</button><button class="lnk">View archive</button></div></div>
+        <div class="comp"><div class="comp-h"><span>Course Outline${S.unit?'<small>Science - Year 9</small>':''}</span><span>⌃</span></div><div class="comp-b">${course}</div></div>
+      </div>
+      <div>
+        <div class="comp"><div class="comp-h">Class Teachers<span>⌃</span></div><div class="comp-b"><div class="teacher"><span class="ph"></span><span style="color:#173d6e">New Teacher<br><small style="color:#999">Teacher</small></span></div></div></div>
+        <div class="comp"><div class="comp-h">Useful class Links<span>⌃</span></div><div class="comp-b">${links}</div><div class="acts"><button class="lnk" data-act="add-link">Add link</button></div></div>
+        <div class="comp"><div class="comp-h">Class List<span>⌃</span></div><div class="comp-b"><div class="cl-grid">${'<div><span class="av"></span><span></span></div>'.repeat(6)}</div></div></div>
+      </div>
+    </div>
+    ${extra}
+  </div>`;
+}
+
+function overlay(){
+  const o=S.ov; if(!o) return '';
+  let h='';
+  if(o==='banner') h=`<div class="comp-h">Add tile: choose your banner</div><div class="comp-b"><div class="bpick">
+     <button style="background:#a9bb2c" data-act="pick-sci"><i>Year 9</i>Science</button>
+     <button style="background:#e07026" data-act="pick-other"><i>Year 9</i>Mathematics</button>
+     <button style="background:#6a3d8f" data-act="pick-other"><i>Year 9</i>English</button></div></div>`;
+  if(o==='news') h=`<div class="comp-h">Create news</div><div class="comp-b">
+     <div class="lab">Title</div><div class="field">Welcome to 9 Science</div>
+     <div class="lab">Message</div><div class="field area">Welcome to Year 9 Science! This term we start with Chemistry. Please bring your laptop, charged, and your exercise book to every lesson.</div>
+     <div style="display:flex;gap:8px;justify-content:flex-end"><button class="mbtn alt">Save draft</button><button class="mbtn" data-act="post-news">Post</button></div></div>`;
+  if(o==='search') h=`<div class="comp-h">Import a course</div><div class="comp-b">
+     <div class="lab">Search courses</div><div class="field">science year 9</div>
+     <button class="opt-row" data-act="pick-course-wrong">Science - Year 8<small>Course</small></button>
+     <button class="opt-row" data-act="pick-course">Science - Year 9<small>Course</small></button>
+     <button class="opt-row" data-act="pick-course-wrong">Science - Year 10<small>Course</small></button></div>`;
+  if(o==='units') h=`<div class="comp-h">Science - Year 9: choose a unit</div><div class="comp-b">
+     <button class="opt-row" data-act="unit-current">Chemistry<small>Term 1: the unit you are teaching now</small></button>
+     <button class="opt-row" data-act="unit-wrong">Biology<small>Later in the year</small></button>
+     <button class="opt-row" data-act="unit-wrong">Physics<small>Later in the year</small></button>
+     <button class="opt-row" data-act="unit-wrong">Earth Science<small>Later in the year</small></button></div>`;
+  if(o==='tasks') h=`<div class="comp-h">Chemistry: tasks to import</div><div class="comp-b">
+     <div class="note">Check with your Head of Faculty or year group team which tasks, if any, to import at the start.</div>
+     <label class="chk"><input type="checkbox" id="t1"> Homework - Atoms, elements and compounds</label>
+     <label class="chk"><input type="checkbox" id="t2"> Assessment 1 - Chemistry Exam</label>
+     <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="mbtn" data-act="import-unit">Import</button></div></div>`;
+  if(o==='link') h=`<div class="comp-h">Add link</div><div class="comp-b">
+     <div class="lab">Name</div><div class="field">Periodic table</div>
+     <div class="lab">Web address</div><div class="field">https://ptable.com</div>
+     <div style="display:flex;justify-content:flex-end"><button class="mbtn" data-act="save-link">Save</button></div></div>`;
+  if(o==='comp') h=`<div class="comp-h">Add component</div><div class="comp-b">
+     <div class="ctabs"><span>Information</span><span>Collaboration</span><span>Learning</span><b>Multimedia</b><span>Resources</span><span>Feeds</span></div>
+     <button class="opt-row" data-act="comp-other">Audio</button>
+     <button class="opt-row" data-act="comp-other">ClickView</button>
+     <button class="opt-row" data-act="pick-comp">Image Gallery</button>
+     <button class="opt-row" data-act="comp-other">Video Player</button></div>`;
+  if(o==='place') h=`<div class="comp-h">Where should Image Gallery go?</div><div class="comp-b">
+     <button class="opt-row" data-act="place-above">At the top of the page<small>Above Tiles and Class News</small></button>
+     <button class="opt-row" data-act="place-below">At the bottom of the page<small>Below the template components</small></button></div>`;
+  return `<div class="ov"><div class="ovbox">${h}</div></div>`;
+}
+
+function render(){
+  const body = S.view==='home'?viewHome():S.view==='classes'?viewClasses():viewPage();
+  mock.innerHTML = nav()+body+overlay();
+  if(S.show && !S.done){
+    const a=STEPS[S.step].acts[S.sub].a, el=mock.querySelector(`[data-act="${a}"]`);
+    if(el){el.classList.add('pulse'); el.scrollIntoView({block:'nearest',behavior:'smooth'});}
+  }
+  renderSide();
+}
+
+function renderSide(){
+  const list = STEPS.map((s,i)=>`<li class="${S.done||i<S.step?'done':i===S.step?'now':''}"><i>${S.done||i<S.step?'✓':i+1}</i>${s.t}</li>`).join('');
+  if(S.done){
+    side.innerHTML=`<div class="side-top"><small>All steps done</small><h3>Your class page is ready</h3></div>
+      <div class="side-body"><p class="why" style="color:var(--ink)">Banner, welcome message, current unit and links are in place, and the extra component sits below the template.</p>
+      <ul class="steps">${list}</ul></div>
+      <div class="side-nav"><button class="btn ghost" id="again">Practise again</button><button class="btn" id="toQuiz">Check your skills</button></div>`;
+    document.getElementById('again').onclick=reset;
+    document.getElementById('toQuiz').onclick=()=>document.querySelector('[data-tab="2"]').click();
+    return;
+  }
+  const st=STEPS[S.step], ac=st.acts[S.sub];
+  side.innerHTML=`<div class="side-top"><small>Step ${S.step+1} of ${STEPS.length}</small><h3>${st.t}</h3></div>
+    <div class="side-body"><p class="do">${ac.say}</p><p class="why">${ac.why}</p>
+      <div class="fb ${fbMsg?'show '+fbType:''}">${fbMsg}</div>
+      <ul class="steps">${list}</ul></div>
+    <div class="side-nav"><button class="btn ghost" id="reset">Start again</button><button class="btn" id="showme">Show me</button></div>`;
+  document.getElementById('reset').onclick=reset;
+  document.getElementById('showme').onclick=()=>{S.show=true;render();};
+}
+
+function perform(a){
+  switch(a){
+    case 'nav-classes': S.view='classes'; break;
+    case 'open-class': S.view='page'; break;
+    case 'unlock': S.unlocked=true; break;
+    case 'add-tile': S.ov='banner'; break;
+    case 'pick-sci': S.ov=null; S.banner=true; break;
+    case 'create-news': S.ov='news'; break;
+    case 'post-news': S.ov=null; S.news=true; break;
+    case 'import-course': S.ov='search'; break;
+    case 'pick-course': S.ov='units'; break;
+    case 'unit-current': S.ov='tasks'; break;
+    case 'import-unit': {
+      const t1=document.getElementById('t1'), t2=document.getElementById('t2');
+      S.tasks=(t1&&t1.checked?1:0)+(t2&&t2.checked?1:0); S.ov=null; S.unit=true; break; }
+    case 'add-link': S.ov='link'; break;
+    case 'save-link': S.ov=null; S.link=true; break;
+    case 'add-comp': S.ov='comp'; break;
+    case 'pick-comp': S.ov='place'; break;
+    case 'place-below': S.ov=null; S.extra=true; break;
+  }
+}
+
+const DONE_MSG = {
+  'open-class':'This is the template page every class starts with.',
+  'unlock':'The page is unlocked. You can now edit it.',
+  'pick-sci':'Banner added.',
+  'post-news':'Posted. Your students will also see this on their main MyCC news feed.',
+  'import-unit':'Chemistry imported. Add the next unit when you reach it.',
+  'save-link':'Link added.',
+  'place-below':'Done. The extra component sits below the template, so the page keeps the standard look.'
+};
+
+mock.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]'); if(!el || S.done) return;
+  const a=el.dataset.act, want=STEPS[S.step].acts[S.sub].a;
+  if(a===want){
+    perform(a); S.show=false;
+    fbMsg=DONE_MSG[a]||''; fbType='good';
+    S.sub++;
+    if(S.sub>=STEPS[S.step].acts.length){S.step++;S.sub=0;}
+    if(S.step>=STEPS.length) S.done=true;
+    render();
+  } else if(WRONG[a]){
+    fbMsg=WRONG[a]; fbType='bad'; renderSide();
+  } else if(STEPS.some(s=>s.acts.some(x=>x.a===a))){
+    fbMsg='Not yet. '+STEPS[S.step].acts[S.sub].say; fbType='bad'; renderSide();
+  }
+});
+
+function reset(){
+  Object.assign(S,{step:0,sub:0,view:'home',unlocked:false,banner:false,news:false,unit:false,tasks:0,link:false,extra:false,ov:null,show:false,done:false});
+  fbMsg=''; render();
+}
+
+/* ================= tabs ================= */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.tab));
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ================= quiz ================= */
+const QUIZ = [
+ {q:'It\'s Week 0 and you want to set up your Year 8 Science page. Where do you find it?',
+  o:['Under Classes in the top menu','In the Staff Kiosk','In Microsoft Teams','Under Courses in the top menu'],a:0,
+  w:'Classes lists every class you teach. Each one starts the year as a plain template page.'},
+ {q:'You post "Please bring a calculator tomorrow" in Class News. Who sees it, and where?',
+  o:['Only you, until you share it','Your students, on the class page and on their main MyCC news feed','Every student in the College','Only students who open the class page'],a:1,
+  w:'Anything you post in Class News also shows on your students\' main MyCC news feed.'},
+ {q:'You are importing your course for Term 1. What should you import?',
+  o:['Every unit for the year, so it is all ready','The current unit, with the tasks your Head of Faculty or year team has agreed','Nothing; students import it themselves','Last year\'s class page'],a:1,
+  w:'Import the current unit and check with your Head of Faculty or year group team which tasks, if any, to import at the start.'},
+ {q:'You want to add an Image Gallery of class experiments. Where should it go?',
+  o:['At the top, above the banner','Between Class News and Course Outline','Below the original template components','On a separate page'],a:2,
+  w:'Extra components are fine if they are useful, but they go below the template ones so every class page has the same look.'},
+ {q:'You teach Year 8 Art, a semester subject. Semester 2 starts. What do you expect to find?',
+  o:['Your Semester 1 page, unchanged','A new template page to set up for the new semester','No class page until Term 4','A page your Head of Faculty has set up for you'],a:1,
+  w:'Template pages arrive at the start of the year, or the start of the semester for semester subjects. Set the new one up the same way.'}
+];
+const qs=document.getElementById('qs');
+function renderQuiz(){
+  qs.innerHTML=QUIZ.map((q,i)=>`<div class="q" data-i="${i}">
+    <div class="qt"><i>${i+1}</i><span>${q.q}</span></div>
+    ${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${o}</span></label>`).join('')}
+    <div class="qwhy">${q.w}</div></div>`).join('');
+  document.getElementById('result').className='result';
+  document.getElementById('markBtn').hidden=false;
+  document.getElementById('resetBtn').hidden=true;
+}
+document.getElementById('markBtn').onclick=()=>{
+  let score=0;
+  QUIZ.forEach((q,i)=>{
+    const box=qs.querySelector(`.q[data-i="${i}"]`), sel=box.querySelector('input:checked');
+    box.classList.add('done');
+    box.querySelectorAll('.opt').forEach((o,j)=>{
+      o.querySelector('input').disabled=true;
+      if(j===q.a) o.classList.add('right'); else if(sel && +sel.value===j) o.classList.add('wrong');
+    });
+    if(sel && +sel.value===q.a) score++;
+  });
+  const r=document.getElementById('result'), pass=score>=4;
+  r.className='result show '+(pass?'pass':'fail');
+  r.innerHTML=pass?`<b>${score} out of 5. Ready to record.</b>Scroll down and complete the form to add this module to your passport.`
+                  :`<b>${score} out of 5. Not yet.</b>Read the notes under each question, practise the set-up again if you need to, then try again.`;
+  document.getElementById('markBtn').hidden=true;
+  document.getElementById('resetBtn').hidden=false;
+  r.scrollIntoView({behavior:'smooth',block:'center'});
+};
+document.getElementById('resetBtn').onclick=()=>{renderQuiz();window.scrollTo({top:0,behavior:'smooth'});};
+
+document.getElementById('formSlot').innerHTML = FORMS_URL
+  ? `<iframe src="${FORMS_URL}" title="Setting up your class page skills check" allowfullscreen></iframe>`
+  : `<div class="slot">Microsoft Forms check goes here.<br>Paste the embed link into FORMS_URL at the top of the script.</div>`;
+
+render(); renderQuiz();
+</script>
+</body>
+</html>

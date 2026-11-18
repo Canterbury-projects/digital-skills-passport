@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting extra apps from Company Portal | Digital Skills Passport</title>
+<style>
+:root{
+  --navy:#003461; --navy-deep:#00213f; --red:#C3122F; --red-soft:#fbe9ec;
+  --paper:#f2f4f7; --white:#fff; --ink:#15212d; --muted:#5a6774; --line:#dbe1e8;
+  --ok:#2e6b39; --ok-soft:#e8f3ea; --sky:#1e88d6;
+  --title:"Arial Nova","Arial",sans-serif;
+  --body:"Calibri","Carlito","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--body);font-size:16px;line-height:1.5;color:var(--ink);background:var(--paper)}
+button{font:inherit;cursor:pointer}
+input{font:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--title);letter-spacing:-.01em;margin:0}
+
+.head{background:var(--navy);color:#fff;padding:22px 32px 0}
+.head-in{max-width:1240px;margin:0 auto}
+.crumb{font-size:14px;color:#a9c3dc}
+.head h1{font-size:30px;font-weight:700;margin:4px 0 10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{font-size:13px;padding:3px 10px;border-radius:4px;background:rgba(255,255,255,.12);color:#e3edf6}
+.chip.star{background:#fff;color:var(--navy);font-weight:700}
+.tabs{display:flex;gap:4px}
+.tabs button{background:none;border:0;color:#b9cfe3;padding:12px 16px 13px;font-weight:700;border-bottom:4px solid transparent}
+.tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--red)}
+.tabs button span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.15);font-size:12px;margin-right:6px}
+.tabs button[aria-selected="true"] span{background:var(--red)}
+.page{max-width:1240px;margin:0 auto;padding:26px 32px 60px}
+.panel{display:none}.panel.on{display:block}
+.intro{max-width:72ch;margin:0 0 18px;color:var(--muted)}
+.foot{margin-top:14px;font-size:13.5px;color:var(--muted)}
+h2.sec{font-size:20px;color:var(--navy);margin:34px 0 4px}
+.secsub{color:var(--muted);margin:0 0 14px}
+
+/* ---------- tasks ---------- */
+.learnwrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
+.tasks{background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:sticky;top:12px}
+.tasks .top{background:var(--navy);color:#fff;padding:12px 16px}
+.tasks .top small{color:#a9c3dc;font-size:13px}
+.tasks .top h3{font-size:18px;margin-top:2px}
+.tasks ol{list-style:none;margin:0;padding:6px 0}
+.tasks li{display:flex;gap:10px;padding:9px 16px;font-size:15px;line-height:1.35;border-bottom:1px solid #eef1f4}
+.tasks li:last-child{border-bottom:0}
+.tasks li b{width:22px;height:22px;border-radius:50%;border:2px solid #c9d2dc;flex:none;display:grid;place-items:center;font-size:12px;color:var(--muted);font-family:var(--title)}
+.tasks li.now{background:#f3f7fb}
+.tasks li.now b{border-color:var(--red);color:var(--red)}
+.tasks li.fin{color:var(--muted)}
+.tasks li.fin b{background:var(--navy);border-color:var(--navy);color:#fff}
+.tasks li small{display:block;color:var(--muted);font-size:13px}
+.tasks .ans{margin-top:6px;display:flex;gap:6px}
+.tasks .ans input{width:60px;padding:4px 6px;border:1px solid var(--line);border-radius:4px}
+.tasks .ans button{border:0;background:var(--navy);color:#fff;border-radius:4px;padding:4px 10px;font-weight:700;font-size:13px}
+.tasks .fb{font-size:13px;margin-top:4px}
+.tasks .fb.no{color:var(--red)}
+.tasks .prog{padding:10px 16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+
+/* ---------- Company Portal mock ---------- */
+.cpwin{border:1px solid #2b2b2b;border-radius:8px;overflow:hidden;background:#202020;color:#fff;font-family:"Segoe UI",Arial,sans-serif;min-height:560px;display:flex;flex-direction:column}
+.cpbar{background:#0b3d7a;display:flex;align-items:center;gap:18px;padding:8px 14px;font-size:13px}
+.cpbar .ttl{white-space:nowrap}
+.cpbar .org{letter-spacing:.06em;font-size:12px;white-space:nowrap}
+.cpbar .srch{flex:1;max-width:320px;margin-left:auto;margin-right:auto;display:flex;align-items:center;gap:6px;border:1px solid #fff;border-radius:4px;padding:4px 8px;background:#0b3d7a}
+.cpbar .srch input{border:0;outline:0;background:none;color:#fff;font:inherit;flex:1}
+.cpbar .srch input::placeholder{color:#cfd8e6}
+.cpbar .me{width:24px;height:24px;border-radius:50%;background:#7fa6d6}
+.cpmain{display:grid;grid-template-columns:150px minmax(0,1fr);flex:1}
+.cpnav{background:#1b1b1b;padding:10px 6px;display:flex;flex-direction:column;gap:2px}
+.cpnav button{background:none;border:0;color:#fff;text-align:left;padding:8px 10px;border-radius:4px;font-family:inherit;font-size:13px;display:flex;gap:8px;align-items:center}
+.cpnav button:hover{background:#2a2a2a}
+.cpnav button.on{background:#2d2d2d;box-shadow:inset 3px 0 0 #4ea1ff}
+.cpbody{padding:14px 16px;min-width:0}
+.cpbody h3{font-family:inherit;font-size:24px;font-weight:600;display:flex;gap:18px;align-items:baseline;margin-bottom:10px}
+.cpbody h3 span{font-size:14px;color:#bbb;font-weight:400}
+.cpbody h3 span.on{color:#fff;border-bottom:2px solid #4ea1ff;padding-bottom:2px}
+.cplay{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px}
+.cpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.cpapp{background:#2b2b2b;border:0;border-radius:6px;padding:12px 10px;color:#fff;text-align:left;font-family:inherit;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.cpapp:hover{background:#333}
+.cpapp .ic{width:44px;height:44px;border-radius:6px;display:grid;place-items:center;font-weight:700;font-size:16px;margin:0 auto 4px}
+.cpapp b{font-size:13px;font-weight:600;line-height:1.25}
+.cpapp small{color:#bbb;font-size:11.5px}
+.cpapp .st{margin-top:auto;font-size:11px;color:#8fd18f}
+.cpapp .lic{margin-top:auto;font-size:11px;color:#ffcf6b}
+.refine h5{margin:0 0 8px;font-size:15px;font-weight:600;display:flex;justify-content:space-between}
+.refine h5 a{color:#8fb8ef;font-size:12px;cursor:pointer;font-weight:400}
+.refine button{display:block;width:100%;background:none;border:0;color:#ddd;text-align:left;padding:5px 6px;border-radius:4px;font-family:inherit;font-size:12.5px}
+.refine button:hover{background:#2a2a2a}
+.refine button.on{background:#0b3d7a;color:#fff}
+.cpdetail{background:#2b2b2b;border-radius:6px;padding:16px;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start}
+.cpdetail .ic{width:64px;height:64px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:22px}
+.cpdetail h4{font-family:inherit;font-size:20px;font-weight:600;margin:0}
+.cpdetail p{margin:4px 0;color:#ccc;font-size:13px}
+.cpbtn{border:0;background:#4ea1ff;color:#0b1a2a;border-radius:4px;padding:7px 18px;font-weight:700;font-family:inherit;margin-top:8px}
+.cpbtn:disabled{background:#555;color:#aaa;cursor:default}
+.cpback{background:none;border:0;color:#8fb8ef;font-family:inherit;padding:0;margin-bottom:10px;cursor:pointer}
+.licnote{margin-top:10px;background:#3a3020;border-left:3px solid #ffcf6b;padding:8px 10px;border-radius:0 4px 4px 0;font-size:12.5px;color:#ffe7b0}
+.bar{height:4px;background:#444;border-radius:2px;overflow:hidden;margin-top:8px;width:200px}
+.bar i{display:block;height:100%;background:#4ea1ff;width:0;transition:width 2.2s linear}
+.dltable{width:100%;border-collapse:collapse;font-size:13px}
+.dltable th{text-align:left;color:#bbb;font-weight:400;padding:6px;border-bottom:1px solid #3a3a3a}
+.dltable td{padding:8px 6px;border-bottom:1px solid #2f2f2f}
+.desk2{display:grid;place-items:center;min-height:560px;background:linear-gradient(160deg,#dfe8f1,#c5d4e3);border-radius:8px;border:1px solid var(--line);text-align:center}
+.desk2 p{margin:0 0 12px;color:#2c4258}
+.wsearch{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:7px 10px 7px 14px;width:300px;margin:0 auto;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.wsearch input{border:0;outline:0;flex:1;font:inherit}
+.wres{margin:10px auto 0;width:300px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.12);overflow:hidden;text-align:left}
+.wres button{width:100%;border:0;background:none;padding:10px 14px;display:flex;gap:10px;align-items:center;text-align:left}
+.wres button:hover{background:#eef3f8}
+.wres .ic{width:28px;height:28px;border-radius:6px;background:#0b3d7a;color:#fff;display:grid;place-items:center;font-weight:700}
+@media (max-width:1100px){.cpmain{grid-template-columns:1fr}.cpnav{flex-direction:row;flex-wrap:wrap}.cplay{grid-template-columns:1fr}}
+
+.sample{font-size:12px;color:var(--muted);margin:6px 0 0}
+/* ---------- how-to cards ---------- */
+.howto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card>button{width:100%;display:flex;gap:12px;align-items:center;background:none;border:0;text-align:left;padding:14px 16px}
+.card .n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--title);font-weight:700;flex:none}
+.card h3{font-size:17px;color:var(--ink)}
+.card .sub{display:block;font-size:14px;color:var(--muted);font-family:var(--body)}
+.card .chev{margin-left:auto;color:var(--muted);transition:transform .2s;font-size:18px}
+.card.open .chev{transform:rotate(180deg)}
+.card .cb{display:none;padding:0 16px 16px 58px}
+.card.open .cb{display:block}
+.card ol,.card ul{margin:0 0 8px;padding-left:20px}
+.card li{margin-bottom:6px}
+
+/* ---------- context ---------- */
+.ctx{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.facts{background:var(--white);border:1px solid var(--line);border-radius:8px}
+.fact{padding:14px 18px;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:0}
+.fact p{margin:0}
+.aside{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.aside h3{font-size:17px;color:var(--navy);margin-bottom:8px}
+.aside ul{padding-left:18px;margin:0}
+.aside li{margin-bottom:6px}
+.callout{border-left:4px solid var(--red);background:var(--red-soft);padding:12px 14px;border-radius:0 6px 6px 0;margin-top:16px;color:#5c1b28}
+.callout b{display:block;color:#8e0d22}
+.user{font-family:Consolas,monospace;background:#eef3f8;color:var(--navy);padding:1px 6px;border-radius:4px;font-weight:700}
+
+/* ---------- confirm ---------- */
+.confirm{max-width:820px}
+.checks{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:6px 18px}
+.checks label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks label:last-child{border-bottom:0}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--navy);flex:none}
+.checks small{display:block;color:var(--muted);font-size:14px}
+.ack{margin-top:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:6px;padding:11px 18px;font-weight:700}
+.btn:hover{background:var(--navy-deep)}
+.btn:disabled{background:#b9c4cf;cursor:not-allowed}
+.ack span{color:var(--muted);font-size:15px}
+.done{display:none;margin-top:14px;padding:14px 16px;border-radius:8px;background:var(--ok-soft);color:var(--ok)}
+.done.show{display:block}
+.done b{display:block;font-family:var(--title);font-size:17px}
+.forms{margin-top:26px;background:var(--white);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.forms h3{font-size:18px;color:var(--navy);margin-bottom:6px}
+.forms .slot{border:2px dashed #b9c4cf;border-radius:6px;padding:28px;text-align:center;color:var(--muted);margin-top:10px}
+.forms iframe{width:100%;height:520px;border:0;margin-top:10px}
+
+@media (max-width:1020px){
+  .sim,.ctx{grid-template-columns:1fr}
+  .howto{grid-template-columns:1fr}
+  .head,.page{padding-left:16px;padding-right:16px}
+  .tabs button{padding:10px 8px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="head-in">
+    <div class="crumb">Digital Skills Passport, Your Surface, apps and files</div>
+    <h1>Getting extra apps from Company Portal</h1>
+    <div class="chips">
+      <span class="chip star">Term 1</span>
+      <span class="chip">Interactive guide</span>
+      <span class="chip">About 6 minutes</span>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="0"><span>1</span>Learn it</button>
+      <button role="tab" aria-selected="false" data-tab="1"><span>2</span>In our context</button>
+      <button role="tab" aria-selected="false" data-tab="2"><span>3</span>Confirm</button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+
+<!-- ================= 1. LEARN IT ================= -->
+<section class="panel on" id="p0">
+  <p class="intro">The apps you need for teaching are probably already on your Surface Pro. Company Portal is where you get the extra, less common ones. Work through the five tasks using the practice version of Company Portal below.</p>
+
+  <div class="learnwrap">
+    <div>
+      <div id="cp"></div>
+      <p class="sample">Practice only. Nothing is installed on your Surface.</p>
+    </div>
+    <aside class="tasks" aria-live="polite">
+      <div class="top"><small>Practice tasks</small><h3>Get an extra app</h3></div>
+      <ol id="taskList"></ol>
+      <div class="prog" id="taskProg"></div>
+    </aside>
+  </div>
+
+  <h2 class="sec">How-to guides</h2>
+  <p class="secsub">Open each guide for the steps.</p>
+  <div class="howto" id="howto"></div>
+  <p class="foot">Steps from Microsoft's guide to installing apps from Intune Company Portal for Windows.</p>
+</section>
+
+<!-- ================= 2. IN OUR CONTEXT ================= -->
+<section class="panel" id="p1">
+  <p class="intro">How Company Portal works at Canterbury.</p>
+  <div class="ctx">
+    <div class="facts">
+      <div class="fact"><p><b>You probably already have what you need.</b> Your Surface Pro arrives with the apps used for teaching already installed. Check your Start menu before you go looking.</p></div>
+      <div class="fact"><p><b>Company Portal has the extras.</b> Less common apps the college has approved, such as design, coding and media software, are available to install yourself. Type <b>Company Portal</b> into the search bar to open it.</p></div>
+      <div class="fact"><p><b>Some apps need a licence.</b> Installing an app doesn't always mean you can use it. Some software needs a licence before it will work, so check before you plan a lesson around it.</p></div>
+      <div class="fact"><p><b>Be patient with installs.</b> An app can take a few minutes to install. Check <b>Downloads &amp; updates</b> to see what is installed.</p></div>
+      <div class="fact"><p><b>Can't find the app you need?</b> Software requests go through the IT Department links on MyCC.</p></div>
+    </div>
+    <div>
+      <div class="aside">
+        <h3>Before you install</h3>
+        <ul>
+          <li>Check the app isn't already on your Surface.</li>
+          <li>Check whether it needs a licence.</li>
+          <li>Install it well before the lesson you need it for.</li>
+          <li>Open it once to make sure it works.</li>
+        </ul>
+      </div>
+      <div class="callout"><b>Install not working?</b>Email the IT Help Desk at support@cc.qld.edu.au with the name of the app.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. CONFIRM ================= -->
+<section class="panel" id="p2">
+  <div class="confirm">
+    <p class="intro">No quiz for this module. Tick each item, then confirm.</p>
+    <div class="checks" id="checks">
+      <label><input type="checkbox"><span>I can open Company Portal from the search bar.<small>Type Company Portal into the search bar on the taskbar.</small></span></label>
+      <label><input type="checkbox"><span>I can search for an app and install it.<small>Search apps, select the app, then Install.</small></span></label>
+      <label><input type="checkbox"><span>I know some apps need a licence before they will work.<small>Check before you plan a lesson around a new app.</small></span></label>
+      <label><input type="checkbox"><span>I know where to check what is installed.<small>Downloads &amp; updates.</small></span></label>
+      <label><input type="checkbox"><span>I know how to request software that isn't listed.<small>IT Department links on MyCC.</small></span></label>
+    </div>
+    <div class="ack">
+      <button class="btn" id="ackBtn" disabled>Yes, I know how to use Company Portal</button>
+      <span id="ackNote">Tick all five items first.</span>
+    </div>
+    <div class="done" id="done" role="status"><b>Thanks. Ready to record.</b>Complete the form below to add this module to your passport.</div>
+    <div class="forms">
+      <h3>Record that you've completed this module</h3>
+      <p style="margin:0;color:var(--muted)">This Microsoft Form uses your school login, so your name is recorded automatically.</p>
+      <div id="formSlot"></div>
+    </div>
+    <p class="foot">Draft for review. Content owner and annual review date to be confirmed.</p>
+  </div>
+</section>
+</main>
+
+<script>
+/* =========================================================
+   MODULE CONTENT: EDIT HERE
+   Paste the Microsoft Forms embed link between the quotes.
+   ========================================================= */
+const FORMS_URL = "";
+
+/* Practice catalogue. lic:true shows the licence note (example only). */
+const APPS = [
+ {n:'.NET Framework 3.5 - Optional Feature', p:'Microsoft', c:'Productivity', col:'#3b3b3b', i:'.N'},
+ {n:'7-Zip 19.00 (x64 edition)', p:'Igor Pavlov', c:'Productivity', col:'#3b3b3b', i:'7z'},
+ {n:'Arduino IDE', p:'Arduino LLC', c:'Development & Design', col:'#00878f', i:'Ar'},
+ {n:'Audacity', p:'MuseGroup', c:'Photo & Media', col:'#1e3f9c', i:'Au'},
+ {n:'Autodesk Fusion', p:'Autodesk', c:'Development & Design', col:'#e8641b', i:'F', lic:true},
+ {n:'Autodesk Inventor 2026', p:'Autodesk', c:'Development & Design', col:'#d6a400', i:'I', lic:true},
+ {n:'Blender', p:'Blender Foundation', c:'Photo & Media', col:'#e87d0d', i:'Bl'},
+ {n:'BrickLink - Studio', p:'BrickLink', c:'Development & Design', col:'#3b3b3b', i:'BS'},
+ {n:'Chemistry Tutorials', p:'BH Software', c:'Books & Reference', col:'#2d6fb7', i:'Ch'}
+].map((a,i)=>({...a, id:i, st:'Available'}));
+const CATS = ['Books & Reference','Business','Development & Design','Esports','Photo & Media','Productivity'];
+
+const TASKS = [
+ {t:'Open Company Portal', h:'Type Company Portal into the search bar.'},
+ {t:'Search for Audacity', h:'Use Search apps at the top of Company Portal.'},
+ {t:'Install Audacity', h:'Select Audacity, then Install.'},
+ {t:'Open an app that needs a licence', h:'Select Development & Design under Refine, then open Autodesk Fusion.'},
+ {t:'Check Downloads & updates', h:'Select Downloads & updates on the left.'}
+];
+const done = new Set();
+function complete(i){ if(done.has(i)) return; done.add(i); renderTasks(); }
+function renderTasks(){
+  const now = TASKS.findIndex((_,i)=>!done.has(i));
+  document.getElementById('taskList').innerHTML = TASKS.map((t,i)=>`<li class="${done.has(i)?'fin':i===now?'now':''}"><b>${done.has(i)?'✓':i+1}</b><span>${t.t}<small>${t.h}</small></span></li>`).join('');
+  document.getElementById('taskProg').textContent = done.size===TASKS.length ? 'All tasks done. Now open Company Portal on your Surface.' : `${done.size} of ${TASKS.length} tasks done`;
+}
+
+let open=false, view='apps', q='', cat=null, sel=null;
+const host = document.getElementById('cp');
+const NAVI = [['home','⌂ Home'],['apps','▦ Apps'],['dl','↓ Downloads & updates'],['dev','▭ Devices'],['help','? Help & support']];
+
+function render(){
+  if(!open){
+    host.innerHTML = `<div class="desk2"><div><p>Your Surface desktop. Type <b>Company Portal</b> into the search bar.</p>
+      <div class="wsearch"><span>🔍</span><input id="ws" placeholder="Search" aria-label="Windows search"></div><div class="wres" id="wr"></div></div></div>`;
+    const ws=document.getElementById('ws'), wr=document.getElementById('wr');
+    ws.oninput=()=>{
+      const v=ws.value.trim().toLowerCase();
+      wr.innerHTML = v && 'company portal'.startsWith(v) ? `<button id="ocp"><span class="ic">CP</span><span><b>Company Portal</b><br><small style="color:var(--muted)">App</small></span></button>` : '';
+      const b=document.getElementById('ocp'); if(b) b.onclick=()=>{ open=true; complete(0); render(); };
+    };
+    ws.onkeydown=e=>{ if(e.key==='Enter'&&document.getElementById('ocp')) document.getElementById('ocp').click(); };
+    return;
+  }
+  let main='';
+  if(view==='apps' && sel===null){
+    const list = APPS.filter(a=>(!q||(a.n+' '+a.p).toLowerCase().includes(q.toLowerCase())) && (!cat||a.c===cat));
+    main = `<h3>Apps <span class="on">All</span><span>Categories</span></h3>
+      <div class="cplay"><div class="cpgrid">${list.map(a=>`<button class="cpapp" data-a="${a.id}"><span class="ic" style="background:${a.col}">${a.i}</span><b>${a.n}</b><small>${a.p}</small>${a.st!=='Available'?`<span class="st">${a.st}</span>`:a.lic?'<span class="lic">Licence required</span>':''}</button>`).join('') || '<p style="color:#bbb">No apps match your search.</p>'}</div>
+      <div class="refine"><h5>Refine <a id="clr">Clear</a></h5><p style="margin:0 0 4px;font-size:12.5px;color:#bbb">Categories</p>${CATS.map(c=>`<button data-c="${c}" class="${cat===c?'on':''}">${c}</button>`).join('')}</div></div>`;
+  }
+  if(view==='apps' && sel!==null){
+    const a = APPS[sel];
+    const busy = a.st==='Installing';
+    main = `<button class="cpback" id="bk">← Apps</button>
+      <div class="cpdetail"><span class="ic" style="background:${a.col}">${a.i}</span><div>
+        <h4>${a.n}</h4><p>${a.p}</p><p>Category: ${a.c}</p><p>Status: <b id="stx">${a.st}</b></p>
+        <button class="cpbtn" id="inst" ${a.st!=='Available'?'disabled':''}>${a.st==='Installed'?'Installed':busy?'Installing...':'Install'}</button>
+        ${busy?'<div class="bar"><i id="pb"></i></div>':''}
+        ${a.lic?`<div class="licnote"><b>Licence required.</b> This app installs from Company Portal, but it needs a licence before you can use it. Check with your Head of Faculty or the IT Help Desk first.</div>`:''}
+      </div></div>`;
+  }
+  if(view==='dl'){
+    const inst = APPS.filter(a=>a.st!=='Available');
+    main = `<h3>Downloads &amp; updates</h3>${inst.length?`<table class="dltable"><tr><th>App</th><th>Publisher</th><th>Status</th></tr>${inst.map(a=>`<tr><td>${a.n}</td><td>${a.p}</td><td>${a.st}</td></tr>`).join('')}</table>`:'<p style="color:#bbb">Nothing installed from Company Portal yet.</p>'}
+      <p style="color:#bbb;font-size:12.5px;margin-top:12px">An install can take a few minutes to show here.</p>`;
+  }
+  if(view==='home') main = `<h3>Home</h3><p style="color:#ccc">Welcome to Canterbury College Company Portal. Select <b>Apps</b> to see everything you can install.</p>`;
+  if(view==='dev') main = `<h3>Devices</h3><p style="color:#ccc">Your Surface Pro is listed here. It is managed by the college.</p>`;
+  if(view==='help') main = `<h3>Help &amp; support</h3><p style="color:#ccc">Contact the IT Help Desk at support@cc.qld.edu.au.</p>`;
+
+  host.innerHTML = `<div class="cpwin">
+    <div class="cpbar"><span class="ttl">Company Portal</span><span class="org">CANTERBURY COLLEGE</span>
+      <label class="srch"><span>⌕</span><input id="sq" placeholder="Search apps" value="${q.replace(/"/g,'&quot;')}" aria-label="Search apps"></label><span class="me"></span></div>
+    <div class="cpmain"><nav class="cpnav">${NAVI.map(([k,l])=>`<button data-v="${k}" class="${view===k?'on':''}">${l}</button>`).join('')}</nav>
+    <div class="cpbody">${main}</div></div></div>`;
+  wire();
+}
+function wire(){
+  const sq=document.getElementById('sq');
+  sq.oninput=()=>{ q=sq.value; view='apps'; sel=null; if(q.trim().toLowerCase().includes('audac')) complete(1); render(); const n=document.getElementById('sq'); n.focus(); n.setSelectionRange(n.value.length,n.value.length); };
+  host.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ view=b.dataset.v; sel=null; if(view==='dl') complete(4); render(); });
+  host.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ sel=+b.dataset.a; if(APPS[sel].lic) complete(3); render(); });
+  host.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ cat = cat===b.dataset.c?null:b.dataset.c; render(); });
+  const clr=document.getElementById('clr'); if(clr) clr.onclick=()=>{ cat=null; q=''; render(); };
+  const bk=document.getElementById('bk'); if(bk) bk.onclick=()=>{ sel=null; render(); };
+  const inst=document.getElementById('inst');
+  if(inst) inst.onclick=()=>{
+    const a=APPS[sel]; a.st='Installing'; render();
+    requestAnimationFrame(()=>{ const pb=document.getElementById('pb'); if(pb) pb.style.width='100%'; });
+    setTimeout(()=>{ a.st='Installed'; if(a.n==='Audacity') complete(2); render(); },2300);
+  };
+}
+
+/* ---------- how-to guides ---------- */
+const GUIDES = [
+ {t:'Open Company Portal', s:'From the search bar',
+  b:`<ol><li>Select the search bar on the taskbar.</li><li>Type <b>Company Portal</b> and open it.</li></ol><p>It opens on the apps the college has made available to you.</p>`},
+ {t:'Find an app', s:'Search, browse or filter',
+  b:`<ul><li><b>Search apps</b> at the top finds apps by name or publisher.</li><li><b>Apps</b> on the left shows everything available. Use <b>Sort by</b> to change the order.</li><li>Under <b>Refine</b>, select a category such as <b>Development &amp; Design</b> or <b>Photo &amp; Media</b>. Select <b>Clear</b> to show everything again.</li></ul>`},
+ {t:'Install an app', s:'One app at a time, or several',
+  b:`<ol><li>Select the app.</li><li>Select <b>Install</b>. The status changes to <b>Installing</b>, then <b>Installed</b>.</li></ol><p>The status can take a few minutes to update.</p>`},
+ {t:'Check what is installed', s:'Downloads & updates',
+  b:`<p>Select <b>Downloads &amp; updates</b> on the left to see the apps installed from Company Portal and their status. If an install fails, try again or contact the IT Help Desk.</p>`},
+ {t:'Apps that need a licence', s:'Check before you rely on it',
+  b:`<p>Some apps install from Company Portal but need a licence before they will work. Check with your Head of Faculty or the IT Help Desk before you plan a lesson around a new app.</p>`},
+ {t:'Uninstall an app', s:'When you no longer need it',
+  b:`<ol><li>Select <b>Apps</b>, then the app.</li><li>Select <b>Uninstall</b>.</li></ol><p>Not every app can be uninstalled this way.</p>`}
+];
+document.getElementById('howto').innerHTML = GUIDES.map((g,i)=>`<div class="card"><button aria-expanded="false"><span class="n">${i+1}</span><span><h3>${g.t}</h3><span class="sub">${g.s}</span></span><span class="chev">⌄</span></button><div class="cb">${g.b}</div></div>`).join('');
+document.querySelectorAll('.card>button').forEach(b=>b.onclick=()=>{const c=b.parentElement;c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'));});
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.tab));
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- confirm ---------- */
+const boxes=[...document.querySelectorAll('#checks input')], ackBtn=document.getElementById('ackBtn');
+boxes.forEach(b=>b.onchange=()=>{
+  const n=boxes.filter(x=>x.checked).length;
+  ackBtn.disabled = n<boxes.length;
+  document.getElementById('ackNote').textContent = n<boxes.length ? `${n} of ${boxes.length} ticked.` : 'All done.';
+});
+ackBtn.onclick=()=>{document.getElementById('done').classList.add('show');ackBtn.disabled=true;ackBtn.textContent='Done';document.getElementById('formSlot').scrollIntoView({behavior:'smooth',block:'center'});};
+document.getElementById('formSlot').innerHTML = FORMS_URL
+  ? `<iframe src="${FORMS_URL}" title="Company Portal confirmation" allowfullscreen></iframe>`
+  : `<div class="slot">Microsoft Forms confirmation goes here.<br>Paste the embed link into FORMS_URL at the top of the script.</div>`;
+
+render(); renderTasks();
+</script>
+</body>
+</html>
