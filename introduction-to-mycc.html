@@ -598,7 +598,7 @@ document.getElementById('resetBtn').onclick=()=>{renderQuiz();window.scrollTo({t
 
 /* ================= forms slot ================= */
 document.getElementById('formSlot').innerHTML = FORMS_URL
-  ? `<iframe src="${FORMS_URL}" title="Introduction to MyCC skills check" allowfullscreen></iframe>`
+  ? `<iframe src="${FORMS_URL}" title="Introduction to MyCC skills check" allowfullscreen></iframe><p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Form not showing? <a href="${FORMS_URL.replace('&embed=true','')}" target="_blank" rel="noopener">Open it in a new tab</a>.</p>`
   : `<div class="slot">Microsoft Forms check goes here.<br>Paste the embed link into FORMS_URL at the top of the script.</div>`;
 
 renderTour(); renderQuiz();
