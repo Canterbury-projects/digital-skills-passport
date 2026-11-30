@@ -470,7 +470,7 @@ document.getElementById('checkBtn').onclick = () => {
   else note.textContent=`${right} out of 3. Change your answers and check again.`;
 };
 document.getElementById('formSlot').innerHTML = FORMS_URL
-  ? `<iframe src="${FORMS_URL}" title="Teams at Canterbury confirmation" allowfullscreen></iframe>`
+  ? `<iframe src="${FORMS_URL}" title="Teams at Canterbury confirmation" allowfullscreen></iframe><p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Form not showing? <a href="${FORMS_URL.replace('&embed=true','')}" target="_blank" rel="noopener">Open it in a new tab</a>.</p>`
   : `<div class="slot">Microsoft Forms confirmation goes here.<br>Paste the embed link into FORMS_URL at the top of the script.</div>`;
 
 render(); renderTasks();
